@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="../assets/css/curso.css">
+</head>
+
+<body>
+  <curso-pagina>
+    <h1>Limitações da IA Generativa e situações de dano na prática clínica e na pesquisa</h1>
+
+    <p>Quando falamos do uso de IA, o risco pode acontecer quando dados sensíveis são expostos sem controle, quando
+      algoritmos produzem resultados enviesados, quando modelos geram respostas factualmente incorretas.</p>
+
+    <curso-nota>
+      <p>Um risco é um potencial, uma possibilidade articulada que orienta a prevenção. Um dano é uma realidade
+        consumada, com consequências concretas para pessoas reais.</p>
+    </curso-nota>
+
+    <p>Essa distinção não é apenas semântica. Ela tem implicações diretas sobre como pensamos sobre prevenção,
+      responsabilidade e educação profissional. Quando falamos de riscos, estamos no domínio da precaução e da
+      regulação. No entanto, quando falamos de danos, entramos no domínio da análise crítica de falhas e da aprendizagem
+      com erros.</p>
+    <p>A análise pode ser compreendida a partir de dois movimentos complementares. Um examina as limitações estruturais
+      dos grandes modelos de linguagem que tornam certos danos não apenas possíveis, mas tecnicamente previsíveis —
+      limitações que não são defeitos corrigíveis nas próximas versões dos modelos, mas características intrínsecas da
+      arquitetura desses sistemas. O outro aborda cenários concretos da prática clínica e da pesquisa científica
+      brasileira, em que essas limitações se materializam ou podem materializar-se em prejuízos reais.</p>
+    <p>Nesse contexto, a responsabilidade profissional ocupa um papel central, não porque a tecnologia seja o problema,
+      mas porque é o profissional — e não o algoritmo — quem responde pelas decisões tomadas com seu suporte.
+      Compreender onde a IA falha é, portanto, parte constitutiva do que significa usá-la com competência.</p>
+
+    <h2>O que um modelo de linguagem realmente faz (e o que não faz)</h2>
+    <p>Para compreender as limitações dos grandes modelos de linguagem com a profundidade necessária para uma prática
+      clínica segura, é preciso começar por entender o que esses sistemas fundamentalmente são e como operam. Não se
+      trata de adquirir conhecimento técnico de engenharia de software, mas de desmistificar uma tecnologia que, pela
+      qualidade e fluência de suas respostas, pode criar a ilusão de competência clínica quando há apenas competência
+      linguística.</p>
+    <p>Um LLM — <i>Large Language Model</i> — é um sistema computacional treinado em volumes imensos de texto para
+      aprender padrões estatísticos de linguagem. Dado um contexto de entrada (o prompt que o profissional digita), o
+      modelo calcula, para cada posição seguinte, qual palavra ou sequência de palavras é estatisticamente mais provável
+      de aparecer com base nos padrões aprendidos durante o treinamento. Esse processo, repetido bilhões de vezes,
+      produz respostas surpreendentemente coerentes, fluentes e contextualmente adequadas.</p>
+    <p><i>Porém, esse processo não é raciocínio clínico</i>. O modelo não avaliou pacientes. Não examinou prontuários.
+      Não acompanhou a evolução clínica ao longo do tempo. Não desenvolveu intuições diagnósticas por anos de prática.
+      Não cometeu erros e aprendeu com eles na beira do leito. O que o modelo aprendeu é como profissionais de saúde
+      escrevem sobre diagnósticos, tratamentos e condutas — não a lógica subjacente pela qual chegam a essas conclusões.
+    </p>
+
+    <curso-figura larga titulo="Comparação do aprendizado IA e cérebro clínico" src="img/a3-maquina-cerebro.webp"
+      alt="Comparação entre a máquina estatística e o cérebro clínico, descrita a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>Dois painéis lado a lado. À esquerda, “A Máquina Estatística”: um gráfico de dispersão em que os termos
+          Febre, Perda de peso e Tuberculose aparecem ligados por setas com porcentagens de associação (78% e 92%), com
+          a legenda “Competência linguística. O LLM calcula a palavra estatisticamente mais provável. Ele aprendeu como
+          profissionais escrevem, não como raciocinam.” À direita, “O Cérebro Clínico”: um diagrama em que Mycobacterium
+          tuberculosis leva a infecção, resposta imune e sintomas, influenciado pelo contexto epidemiológico e pelo
+          histórico do paciente, com a legenda “Raciocínio clínico. O profissional avalia mecanismos fisiopatológicos,
+          comorbidades e o contexto evolutivo do paciente.”</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>Essa distinção é fundamental, e é ela que explica cada uma das categorias de limitação. A tabela a seguir
+      sintetiza as principais limitações estruturais dos LLMs e seus riscos específicos para a prática em saúde:</p>
+
+    <curso-tabela listrada fonte="Elaborada pelo autor (2026)">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Limitação</th>
+            <th scope="col">O que significa</th>
+            <th scope="col">Risco em saúde</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Corte de conhecimento</th>
+            <td>O modelo não tem acesso a informações posteriores à data de treinamento.</td>
+            <td>Protocolos desatualizados, alertas de segurança ignorados.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ausência de raciocínio causal</th>
+            <td>O modelo prediz texto; não raciocina sobre causas e consequências clínicas.</td>
+            <td>Respostas plausíveis, mas logicamente incorretas em casos atípicos.</td>
+          </tr>
+          <tr>
+            <th scope="row">Sensibilidade ao prompt</th>
+            <td>Variações pequenas na formulação do pedido geram respostas substancialmente diferentes.</td>
+            <td>Inconsistência: dois profissionais recebem respostas contraditórias sobre o mesmo caso.</td>
+          </tr>
+          <tr>
+            <th scope="row">Falta de consciência da incerteza</th>
+            <td>O modelo não sabe o que não sabe e raramente sinaliza limitação espontaneamente.</td>
+            <td>Profissional não recebe alerta quando a resposta é insegura ou incompleta.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ausência de responsabilidade</th>
+            <td>O modelo não é sujeito jurídico; não pode ser responsabilizado por erros.</td>
+            <td>Toda a responsabilidade permanece com o profissional, mesmo em uso acrítico.</td>
+          </tr>
+          <tr>
+            <th scope="row">Sub-representação de populações</th>
+            <td>Dados de treinamento refletem desigualdades existentes na produção de conhecimento médico.</td>
+            <td>Desempenho inferior para populações sub-representadas — especialmente no contexto brasileiro.</td>
+          </tr>
+        </tbody>
+      </table>
+    </curso-tabela>
+
+    <p>Todo modelo de linguagem é treinado em um conjunto de dados com uma data de corte: o que veio depois do corte só
+      chega ao modelo se ele fizer uma busca na internet antes de responder ou se a informação estiver no pedido. Em
+      medicina — cujos protocolos terapêuticos são revisados regularmente, novas evidências podem modificar condutas
+      estabelecidas, alertas de farmacovigilância são emitidos a qualquer momento e diretrizes clínicas são atualizadas
+      com frequência crescente —, essa limitação tem consequências diretas e potencialmente graves.</p>
+    <p>Um modelo com corte de treinamento em determinado mês pode recomendar dosagens que foram revistas por efeitos
+      adversos identificados posteriormente; pode citar diretrizes que foram substituídas por novas evidências; pode
+      desconhecer a retirada de um medicamento do mercado ou a aprovação de um novo agente terapêutico como primeira
+      linha para determinada condição. E o fará com a mesma fluência e aparente confiança com que produziria qualquer
+      outra resposta — sem qualquer sinal de que a informação está desatualizada.</p>
+    <p>No contexto do SUS, cuja atualização das Relações Municipais, Estaduais e Nacionais de Medicamentos (REMUME,
+      RESME, RENAME) é dinâmica, pois os Protocolos Clínicos e Diretrizes Terapêuticas (PCDTs) do Ministério da Saúde
+      são regularmente revisados, essa limitação adquire uma dimensão operacional concreta.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Um profissional que consulta um chatbot para verificar a adequação de uma conduta terapêutica sem verificar a
+        atualidade da informação recebida está tomando uma decisão clínica com base em evidências de data desconhecida.
+      </p>
+    </curso-caixa>
+
+    <h3>Ausência de raciocínio causal</h3>
+    <p>Essa é, talvez, a limitação mais estrutural e menos intuitiva dos LLMs para profissionais de saúde sem formação
+      técnica em inteligência artificial. Modelos de linguagem são sistemas estatísticos, não sistemas causais. Eles
+      identificam correlações em textos — padrões de co-ocorrência entre palavras, expressões e estruturas —, mas não
+      operam com modelos de causa e efeito no sentido que um clínico desenvolve ao longo de sua formação.</p>
+    <p>Isso significa que um LLM pode produzir respostas clinicamente plausíveis em situações típicas — situações que
+      correspondem aos padrões predominantes em seu conjunto de treinamento. No entanto pode falhar de maneiras
+      imprevisíveis, e muitas vezes sem qualquer sinalização de incerteza, em situações atípicas: apresentações raras de
+      doenças comuns, comorbidades incomuns, interações medicamentosas pouco documentadas, populações sub-representadas
+      na literatura científica com que foi treinado.</p>
+    <p>O problema é que situações atípicas são exatamente as que mais exigem raciocínio clínico sofisticado — e são
+      também as que mais seduzem o profissional a buscar suporte externo rápido.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Quando um médico enfrenta um caso que foge aos padrões de sua experiência, é natural recorrer a fontes de
+        apoio. Se essa fonte é um chatbot, o profissional pode receber uma resposta que soa competente e estruturada,
+        mas que foi gerada por extrapolação estatística de padrões que não se aplicam ao caso em questão.</p>
+      <p>Por exemplo, se o texto de treinamento de um modelo associa frequentemente os termos “febre prolongada”, “perda
+        de peso” e “tuberculose”, o modelo aprenderá a incluir tuberculose no diagnóstico diferencial quando esses
+        termos aparecem juntos no prompt.</p>
+      <p>Porém, ele não compreende por que essa associação existe — não tem acesso ao mecanismo fisiopatológico que
+        conecta a infecção pelo <i>Mycobacterium tuberculosis</i> às manifestações clínicas. Se o caso apresentado tiver
+        características que se desviam do padrão — uma apresentação extrapulmonar atípica, um contexto epidemiológico
+        incomum ou uma comorbidade modificadora do quadro —, o modelo pode não reconhecer o desvio e mantém sua resposta
+        padrão mesmo quando ela não se aplica.</p>
+      <p>O profissional que conhece a fisiopatologia identifica o desvio. O modelo, não.</p>
+    </curso-caixa>
+
+    <h3>Sensibilidade ao prompt e inconsistência de respostas</h3>
+    <p>Uma característica dos LLMs com implicações diretas para a prática clínica é a sensibilidade ao prompt: a
+      resposta do modelo pode mudar substancialmente com variações pequenas na formulação do pedido — uma mudança de
+      terminologia, a omissão de um dado clínico, uma reformulação da pergunta, uma diferença no nível de detalhe
+      fornecido. Essa característica tem dois tipos de consequência para a saúde:</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Inconsistência entre profissionais">
+        <p>Dois médicos que consultam o mesmo sistema sobre o mesmo caso clínico, mas com formulações diferentes de
+          prompt, podem receber recomendações distintas — e até contraditórias — sem que nenhum deles perceba que a
+          diferença nas respostas reflete uma diferença na forma de perguntar, não uma diferença nos dados clínicos. A
+          confiabilidade que esperamos de um protocolo ou de uma diretriz clínica — que dois profissionais em condições
+          equivalentes cheguem à mesma orientação — não está garantida em sistemas que respondem de forma variável à
+          variação linguística.</p>
+      </curso-item>
+      <curso-item titulo="Viés de formulação">
+        <p>Profissionais mais familiarizados com técnicas de engenharia de prompt tendem a receber respostas de melhor
+          qualidade. Isso cria uma disparidade dentro da própria equipe de saúde — cujo acesso à qualidade da informação
+          fornecida pelo sistema depende não apenas da gravidade do caso clínico, mas da habilidade de quem formula a
+          pergunta. Em um sistema público com alta rotatividade e diferentes níveis de letramento digital, essa
+          disparidade tem implicações para a equidade interna dos serviços.</p>
+      </curso-item>
+    </curso-acordeao>
+
+    <h3>Falta de consciência da incerteza</h3>
+    <p>Uma das características mais perigosas dos LLMs no contexto clínico é o que os pesquisadores chamam de
+      <i>overconfidence calibration</i> — a tendência do modelo de expressar suas respostas com o mesmo nível de
+      fluência e aparente confiança independentemente de quão incerta ou incorreta seja a informação que está gerando.
+      Um modelo que sabe a resposta e um modelo que está produzindo uma alucinação tendem a soar igualmente assertivos.
+    </p>
+    <p>Em medicina, a sinalização da incerteza é uma competência clínica fundamental. Um bom médico sabe dizer “não
+      sei”, “precisamos de mais informações”, “esse caso exige avaliação especializada”. Essa honestidade epistêmica
+      orienta condutas, protege pacientes e sustenta a segurança do cuidado. Um sistema que não possui essa capacidade —
+      que gera respostas sem gradações de certeza e sem alertas espontâneos sobre os limites do seu conhecimento —
+      retira do profissional uma informação crítica para a tomada de decisão segura.</p>
+    <p>A consequência prática é que o profissional de saúde, ao receber uma resposta de chatbot, não pode usar o tom ou
+      a estrutura da resposta como indicador de confiabilidade. Precisa, sempre, exercer julgamento crítico independente
+      — o que é especialmente difícil nas condições de pressão de tempo e sobrecarga de trabalho que caracterizam o
+      cotidiano de muitas unidades do SUS.</p>
+
+    <h3>Ausência de responsabilidade jurídica e ética</h3>
+    <p>Como já abordamos aqui, modelo de linguagem não tem personalidade jurídica. Isso significa que ele não pode ser
+      processado por negligência, não presta compromisso ético, não integra conselhos profissionais, não está sujeito a
+      sanções disciplinares. É muito importante ter clareza de que a responsabilidade legal e ética pelas decisões
+      clínicas tomadas com suporte de IA permanece integralmente com o profissional de saúde — como a Resolução CFM n.º
+      2.454/2026 e o Marco Legal da IA (PL 2338/2023) estabelecem com clareza.</p>
+    <p>Isso tem uma implicação que vai além do óbvio: utilizar IA sem validação crítica não transfere responsabilidade.
+      Ela continua com o profissional, mas agora exercida de forma negligente. A análise da responsabilidade civil
+      médica no uso de IA em diagnósticos identifica que a incorporação de tecnologia à prática não reduz o dever de
+      cuidado do profissional — ao contrário, pode ampliá-lo, na medida em que o profissional que usa uma ferramenta tem
+      a obrigação de conhecer suas limitações e de exercer supervisão adequada sobre seus <i>outputs</i>.</p>
+
+    <curso-tabela listrada>
+      <table>
+        <thead>
+          <tr class="tabela__supertitulo">
+            <th scope="colgroup" colspan="2">Quatro limitações estruturais que geram riscos previsíveis</th>
+          </tr>
+          <tr>
+            <th scope="col">Limitação</th>
+            <th scope="col">Risco (previsível)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Corte de conhecimento:<br>sem dados recentes.</th>
+            <td>Protocolos desatualizados, alertas da Anvisa ignorados.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ausência de causalidade:<br>prediz texto, não raciocina.</th>
+            <td>Condutas incorretas em casos atípicos e comorbidades raras.</td>
+          </tr>
+          <tr>
+            <th scope="row">Sensibilidade ao prompt:<br>variação na formulação.</th>
+            <td>Inconsistência clínica; disparidade na qualidade da informação.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ausência de responsabilidade:<br>não é sujeito jurídico.</th>
+            <td>Toda a responsabilidade (Resolução CFM 2.454/2026) recai sobre o profissional.</td>
+          </tr>
+        </tbody>
+      </table>
+    </curso-tabela>
+
+    <h2>Erros sistematizados e sua escala: uma característica diferencial</h2>
+    <p>Antes de examinar os cenários de danos específicos, é necessário compreender uma característica que distingue os
+      erros algorítmicos dos erros humanos e que torna o gerenciamento de riscos em IA qualitativamente diferente do
+      gerenciamento de erros clínicos tradicionais: a sistematização e a escalabilidade.</p>
+    <p>Erros humanos em medicina tendem a ser idiossincráticos. Eles refletem o estado cognitivo de um profissional em
+      um momento específico, as circunstâncias particulares de um caso, lacunas de formação individuais. Esses erros são
+      detectáveis por pares, revisáveis em discussões de caso, rastreáveis em prontuários. Mesmo quando resultam em
+      dano, afetam um paciente por vez, em um contexto identificável.</p>
+    <p>Erros algorítmicos funcionam de forma diferente. Um algoritmo com viés ou com informação incorreta produz o mesmo
+      erro — ou variantes sistematicamente relacionadas do mesmo erro — para todos os usuários que se encontram na mesma
+      condição de entrada.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Um modelo que subestima o risco cardiovascular em mulheres negras cometerá esse erro para todas as mulheres
+        negras atendidas por todos os profissionais que usam aquele modelo, em todos os serviços onde ele estiver
+        implantado, simultaneamente. A escala potencial de dano é radicalmente diferente da escala de um erro
+        individual.</p>
+    </curso-caixa>
+
+    <curso-figura larga titulo="Comparação entre erro humano e erro algorítmico"
+      src="img/a3-erro-humano-algoritmico.webp"
+      alt="Comparação entre erro humano e erro algorítmico, descrita a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>Dois painéis com uma grade de pontos cinza representando pacientes. À esquerda, “Erro Humano: idiossincrático
+          e localizado”, só um ponto aparece em vermelho, com a legenda “Detectável por pares, restrito a um contexto ou
+          profissional específico.” À direita, “Erro Algorítmico: sistematizado e escalável”, quatro fileiras inteiras
+          de pontos estão em vermelho, com a legenda “Um viés no sistema afeta todos os pacientes com o mesmo perfil,
+          atendidos por todos os profissionais, em todas as unidades simultaneamente.”</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>Essa característica tem uma implicação direta para a gestão institucional: um sistema de IA defeituoso implantado
+      em uma rede de Saúde Pública não é um problema de um profissional ou de uma unidade. É um problema sistêmico, que
+      requer resposta sistêmica — auditoria do sistema, comunicação transparente com os usuários, protocolos de
+      suspensão e substituição. O SUS, com sua capilaridade e diversidade de contextos, precisa desenvolver essas
+      capacidades institucionais antes de ampliar a adoção de sistemas de IA em saúde.</p>
+
+    <h2>Cenários de dano na prática clínica</h2>
+    <p>Os cenários a seguir não são casos reais específicos, mas situações compostas a partir de padrões documentados na
+      literatura científica e em relatórios de incidentes envolvendo IA em saúde. Seu objetivo é concretizar as
+      limitações descritas na seção anterior, ancorando-as em contextos reconhecíveis para o profissional do SUS.</p>
+    <p>A tabela de categorias de risco diagnóstico sintetiza os tipos de erro que os cenários ilustram:</p>
+
+    <curso-tabela listrada fonte="Elaborada pelo autor (2026)">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Categoria</th>
+            <th scope="col">Definição</th>
+            <th scope="col">Implicação clínica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Falso-negativo</th>
+            <td>O sistema não detecta uma condição presente no paciente.</td>
+            <td>Atraso no diagnóstico e tratamento; piora do prognóstico.</td>
+          </tr>
+          <tr>
+            <th scope="row">Falso-positivo</th>
+            <td>O sistema identifica uma condição que não existe.</td>
+            <td>Ansiedade, procedimentos invasivos desnecessários, custo elevado.</td>
+          </tr>
+          <tr>
+            <th scope="row">Deriva de desempenho</th>
+            <td>A acurácia do sistema degrada-se ao longo do tempo à medida que o perfil da população muda.</td>
+            <td>Erros crescentes não percebidos; falsa segurança institucional.</td>
+          </tr>
+          <tr>
+            <th scope="row">Viés de subgrupo</th>
+            <td>O sistema desempenha bem na média, porém mal em grupos específicos.</td>
+            <td>Discriminação sistemática de populações vulneráveis.</td>
+          </tr>
+          <tr>
+            <th scope="row">Alucinação clínica</th>
+            <td>O sistema gera recomendação factualmente incorreta com aparência de confiança.</td>
+            <td>Condutas erradas adotadas sem questionamento crítico.</td>
+          </tr>
+        </tbody>
+      </table>
+    </curso-tabela>
+
+    <curso-caixa tipo="cenario">
+      <p class="cenario__titulo">Uma enfermeira de uma equipe de Saúde da Família solicita a um chatbot que elabore
+        material educativo sobre controle glicêmico para um paciente com diabetes tipo 2 recém-diagnosticado.</p>
+      <p>O modelo gera um texto tecnicamente correto, com linguagem médica adequada, orientações sobre alimentação
+        equilibrada e recomendações de atividade física.</p>
+      <p>O que a enfermeira não inseriu no prompt — e o modelo não perguntou — é que o paciente tem 67 anos, baixo
+        letramento formal, reside em área sem acesso regular a frutas e verduras frescas, não tem condições de praticar
+        atividades físicas estruturadas e apresenta dificuldade de leitura.</p>
+      <p>O material entregue é inacessível linguisticamente, culturalmente inadequado e operacionalmente inviável para a
+        realidade daquele paciente específico.</p>
+      <p>O que falhou? Clique na seta para entender melhor.</p>
+      <curso-revelar titulo="O que falhou?">
+        <p>A IA generativa é incapaz de conhecer o contexto real do paciente por si mesma. Sem que o
+          profissional forneça essas informações e sem que valide o output contra a realidade concreta, a
+          “personalização” prometida pela tecnologia é superficial. O material gerado serviu a um paciente genérico que
+          não existe — não ao paciente real sentado na sala de espera.</p>
+        <curso-figura larga
+          titulo="Descrição do cenário clínico no chatbot: triagem algorítmica com viés de subgrupo em pronto-socorro."
+          src="img/a3-triagem-ponto-cego.webp"
+          alt="Painel de triagem por IA classificando como baixo risco uma queixa coloquial, e linha do tempo mostrando a piora clínica de pacientes com baixa escolaridade na sala de espera, descritos a seguir."
+          fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+          <curso-audiodescricao>
+            <p>Infográfico em dois painéis. À esquerda, “Patient File (Prontuário) Anatomy Panel — Input/Output da IA”:
+              a tela de um sistema de triagem (“Triage Software System”). No campo de entrada (“User Input”), o relato
+              do paciente em linguagem coloquial: “Tô com uma canseira no peito e suador desde ontem.” No campo de saída
+              (“AI Output”), com um sinal de certo verde: “Baixo risco. Triagem verde.”</p>
+            <p>À direita, “O Ponto Cego Clínico — Salas de espera de pronto-socorro”: duas linhas do tempo. Na de cima,
+              “Fluxo padrão”, o paciente segue direto para o atendimento. Na de baixo, “Baixa escolaridade / Linguagem
+              coloquial”, o paciente acumula sinais de alerta laranja e vermelhos ao longo da espera e termina em
+              “Deterioração clínica”.</p>
+            <p>Na faixa inferior, o texto: “Sistemas validados em populações de alta renda subestimam a gravidade de
+              queixas expressas em linguagem coloquial. O algoritmo incorpora e amplifica desigualdades
+              sociolinguísticas e prejudicando exatamente quem mais depende do cuidado oportuno.”</p>
+          </curso-audiodescricao>
+        </curso-figura>
+      </curso-revelar>
+    </curso-caixa>
+
+    <curso-caixa tipo="cenario">
+      <p class="cenario__titulo">Um pronto-socorro adota, sem avaliação formal de equidade, um sistema de IA para apoio
+        à triagem de pacientes.</p>
+      <p>O sistema foi desenvolvido e validado a partir de dados de populações predominantemente urbanas e de maior
+        renda socioeconômica. Em sua implantação, começa a sistematicamente subestimar a gravidade de queixas
+        apresentadas de forma coloquial — forma predominante entre pacientes de menor escolaridade e de comunidades
+        periféricas.</p>
+      <p>Com o tempo, a equipe percebe que pacientes de determinadas áreas da cidade aguardam proporcionalmente mais
+        tempo antes de serem atendidos e apresentam maior taxa de piora clínica durante a espera.</p>
+      <p>A investigação revela que o algoritmo, ao processar descrições coloquiais de sintomas, gera escores de risco
+        menores do que o quadro clínico real justificaria.</p>
+      <p>O que falhou? Clique na seta para entender melhor.</p>
+      <curso-revelar titulo="O que falhou?">
+        <p>O sistema de IA incorporou e amplificou desigualdades linguísticas já existentes. A ausência
+          de avaliação de equidade algorítmica antes da implantação permitiu que um viés invisível operasse
+          sistematicamente, em escala, contra pacientes já vulnerabilizados — precisamente os que mais dependem do
+          serviço público de saúde para receber cuidado oportuno e adequado.</p>
+      </curso-revelar>
+    </curso-caixa>
+
+    <p>Cada cenário acima poderia acontecer uma vez, de forma isolada, e ser tratado como um incidente clínico
+      individual. A diferença crítica com a IA é que, uma vez que o sistema está implantado e em uso, o mesmo padrão de
+      erro se repete para todos os usuários que se encontram na mesma condição — até que seja identificado, comunicado e
+      corrigido.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Um algoritmo de triagem com viés não comete um erro. Comete o mesmo erro centenas de vezes por semana, de forma
+        invisível, até que alguém sistematize os dados e identifique o padrão.</p>
+    </curso-caixa>
+
+    <p>Isso exige, das instituições de saúde, um nível de monitoramento pós-implantação que ainda não está consolidado
+      na maioria dos serviços do SUS.</p>
+
+    <h2>Cenários de dano à integridade da pesquisa científica</h2>
+    <p>O uso de IA generativa na produção científica em saúde está em expansão acelerada. Em uma pesquisa recente,
+      percentuais significativos de pesquisadores afirmaram utilizar LLMs para tarefas como revisão de literatura,
+      redação de manuscritos e análise de dados.</p>
+    <p>Essa expansão traz ganhos reais de produtividade e acessibilidade — e riscos específicos à integridade do
+      conhecimento científico que precisam ser compreendidos e gerenciados.</p>
+
+    <h3>Referências bibliográficas fabricadas</h3>
+    <p>Um dos fenômenos mais documentados, e mais perigosos, do uso de LLMs em pesquisa é a geração de referências
+      bibliográficas inexistentes. Modelos de linguagem são capazes de produzir citações com formatação ABNT ou APA
+      perfeita, com autores plausíveis, títulos verossímeis, periódicos reais e até DOIs com estrutura válida — mas que
+      simplesmente não existem.</p>
+    <p>O modelo não consulta bases de dados bibliográficas reais quando gera referências; ele infere, a partir de
+      padrões estatísticos, como seria uma referência plausível no contexto de uma determinada afirmação. As
+      consequências dessa característica para a pesquisa em saúde são graves. Veja o exemplo:</p>
+
+    <curso-carrossel claro>
+      <curso-item>
+        <p class="figura__fonte">Fonte: Magnific (2026)</p>
+        <img src="img/a3-pesquisadora.webp" alt="Pesquisadora concentrada diante de um notebook, cercada de livros."
+          style="display:block;width:100%;margin-bottom:1rem">
+        <p>Pesquisadores que incorporam essas referências fictícias sem verificação comprometem a integridade de seus
+          trabalhos.</p>
+      </curso-item>
+      <curso-item>
+        <img src="img/a3-revisora.webp" alt="Revisora concentrada diante de um notebook, cercada de livros."
+          style="display:block;width:100%;margin-bottom:1rem">
+        <p>Revisores que não identificam o problema permitem que pesquisa baseada em evidências inexistentes seja
+          publicada.</p>
+      </curso-item>
+      <curso-item>
+        <img src="img/a3-leitor.webp" alt="Leitor concentrado diante de um notebook, cercado de livros."
+          style="display:block;width:100%;margin-bottom:1rem">
+        <p>Leitores que citam esses trabalhos disseminam as referências fictícias pela literatura científica.</p>
+      </curso-item>
+    </curso-carrossel>
+
+    <p>Trata-se de uma forma de contaminação da base de evidências que sustenta a prática clínica baseada em evidências
+      — com potencial de afetar condutas reais de cuidado.</p>
+    <p class="quadro-tracejado">Nunca cite o que você não leu na fonte original.</p>
+    <p>A verificação de referências geradas por IA é, portanto, uma etapa obrigatória em qualquer processo de produção
+      científica com suporte de LLMs. Cada citação precisa ser buscada em base de dados bibliográfica reconhecida
+      (PubMed, Scielo, Cochrane, Google Scholar) e o texto original precisa ser acessado antes da citação. Não é
+      suficiente verificar se o DOI existe; é necessário acessar o artigo e confirmar que o conteúdo citado corresponde
+      ao que o trabalho afirma.</p>
+    <p><i>Então, como identificar referências fabricadas por IA?</i></p>
+    <p>Existem alguns sinais de alerta para referências potencialmente fictícias, sendo:</p>
+    <ul class="lista-setas">
+      <li>DOI que não conecta para nenhum artigo quando acessado.</li>
+      <li>Título que não aparece em nenhuma base de dados ao ser buscado integralmente.</li>
+      <li>Autores que não possuem perfil em plataformas acadêmicas (Lattes, ORCID, ResearchGate).</li>
+      <li>Periódico real, mas volume/número/páginas inconsistentes com o histórico de publicações da revista.</li>
+      <li>Artigo que, quando encontrado, não contém a afirmação que a citação pretende suportar.</li>
+    </ul>
+    <p>Regra prática: nunca cite o que não leu. Se a referência veio de um LLM e não foi verificada na fonte original,
+      ela não pode ser usada.</p>
+
+    <h3>Análise de dados sem compreensão metodológica</h3>
+    <p>Os LLMs com capacidade de execução de código — como ferramentas de análise integradas a algumas plataformas de IA
+      — podem executar análises estatísticas e produzir interpretações com linguagem técnica sofisticada. O modelo,
+      porém, não compreende as premissas que tornam um método estatístico adequado para um determinado tipo de dado. Não
+      identifica violações de pressupostos. Não distingue dados que satisfazem as condições de um teste paramétrico dos
+      que exigem alternativa não paramétrica. Não reconhece quando a distribuição dos dados, o tamanho amostral ou a
+      estrutura de correlações invalidam a análise proposta.</p>
+
+    <curso-figura larga titulo="Onde a execução de código e a compreensão estatística se encontram (e onde falham)"
+      src="img/a3-codigo-estatistica.webp"
+      alt="Diagrama sobre execução de código por LLM e compreensão estatística, descrito a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>Dois hexágonos que se sobrepõem. À esquerda, “Execução de código LLM (Grande Modelo de Linguagem): análise
+          estatística automatizada”, com um robô programando. À direita, “Compreensão estatística rigorosa: conhecimento
+          de premissas e métodos”, com um pesquisador e gráficos de distribuição. Na interseção, acima, “Análise
+          estatística sofisticada: análise precisa e interpretada”.</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>No campo da pesquisa em saúde — cujas conclusões sobre eficácia de intervenções, fatores de risco e desfechos
+      clínicos dependem criticamente de adequação metodológica —, análises incorretas podem gerar conclusões falsas com
+      aparência de rigor científico.</p>
+    <p>Um estudo que conclui pela eficácia de uma intervenção com base em análise metodologicamente inadequada, mas
+      produzida com software estatístico e linguagem técnica impecáveis, pode passar por revisão por pares, ser
+      publicado e influenciar protocolos de cuidado.</p>
+
+    <curso-figura larga titulo="IA sem supervisão metodológica qualificada" src="img/a3-supervisao-metodologica.webp"
+      alt="Ponte formada por dois blocos, descrita a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>Ponte em arco formada por dois blocos azuis, chamada “Supervisão metodológica qualificada”, que liga “Risco à
+          validade das evidências”, à esquerda, a “Evidências válidas e confiáveis”, à direita. Sobre o bloco esquerdo,
+          “Compreensão conceitual: profissional compreende o método de IA”; sobre o direito, “Identificação de
+          resultados suspeitos: profissional identifica resultados implausíveis”.</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>A delegação de análise estatística a sistemas de IA sem supervisão metodológica qualificada representa, portanto,
+      um risco à validade das evidências que sustentam a medicina baseada em evidências.</p>
+    <p>O profissional que utiliza IA para análise de dados precisa compreender o método que está sendo executado — não
+      necessariamente em nível de programação, mas em nível conceitual suficiente para identificar quando os resultados
+      são plausíveis e quando são suspeitos.</p>
+
+    <h3>Sínteses de literatura sem avaliação crítica da qualidade</h3>
+    <p>A capacidade dos LLMs de sumarizar grandes volumes de texto pode seduzir pesquisadores a delegar revisões de
+      literatura a esses sistemas — especialmente em contextos de pressão por produtividade acadêmica. O risco dessa
+      delegação não está apenas na possibilidade de referências fabricadas, mas em uma limitação mais sutil e talvez
+      mais perigosa: o modelo não avalia a qualidade metodológica dos estudos que sumariza.</p>
+    <p>Um ensaio clínico randomizado de fase III com adequado poder amostral, cegamento duplo e análise por intenção de
+      tratar; e um relato de caso de três pacientes sem grupo controle — fontes de evidência de qualidades radicalmente
+      diferentes — são tratados pelo modelo com o mesmo peso, pois este aprende a sumarizar texto, não a hierarquizar
+      evidências. Uma revisão de literatura produzida por LLM sem supervisão humana rigorosa pode apresentar estudos de
+      baixa qualidade como evidência equivalente a ensaios de alta qualidade, distorcendo a síntese e potencialmente
+      orientando condutas clínicas baseadas em evidências fracas.</p>
+    <p>Além disso, o modelo não identifica conflitos de interesse nos financiamentos dos estudos, não reconhece artigos
+      retratados ou contestados pela comunidade científica e não distingue evidências de contextos epidemiológicos muito
+      diferentes do contexto em que a pesquisa é conduzida.</p>
+    <p>No campo da Saúde Pública brasileira, onde grande parte dos estudos disponíveis foi produzida em contextos de
+      países de alta renda com perfis epidemiológicos distintos, essa limitação tem implicações diretas para a
+      transferibilidade das conclusões ao contexto do SUS.</p>
+
+    <curso-caixa tipo="refletir">
+      <p><i>Você deve estar se perguntando o que significa produzir conhecimento responsável com IA?</i></p>
+      <p>As limitações da IA na pesquisa científica não invalidam seu uso — mas exigem uma postura diferente do
+        pesquisador. Usar IA para apoiar a produção científica com responsabilidade significa:</p>
+      <ul>
+        <li>Usar o modelo como ponto de partida, não como produto final.</li>
+        <li>Verificar toda referência gerada na fonte original antes de citar.</li>
+        <li>Compreender o método estatístico executado pelo sistema, mesmo que não o tenha programado.</li>
+        <li>Declarar explicitamente o uso de IA nos métodos do trabalho científico.</li>
+        <li>Tratar a revisão de literatura gerada por IA como rascunho que exige avaliação crítica da qualidade das
+          evidências.</li>
+        <li>Manter o julgamento científico sobre o que conta como evidência válida para o contexto da pesquisa.</li>
+      </ul>
+      <p>A responsabilidade pela integridade do conhecimento produzido permanece com o pesquisador — e o uso de IA não a
+        dilui, apenas muda as formas pelas quais ela precisa ser exercida.</p>
+    </curso-caixa>
+
+    <h2>O viés algorítmico e as populações vulneráveis no contexto do SUS</h2>
+    <p>As limitações dos LLMs e os erros que elas engendram não se distribuem de forma aleatória ou igualitária pela
+      população. Elas seguem, e muitas vezes amplificam, as desigualdades já existentes na produção de conhecimento
+      médico, no acesso ao cuidado e nas estruturas sociais mais amplas. No Brasil, compreender essa dimensão
+      distribucional do viés algorítmico é inseparável de qualquer compromisso sério com os princípios do SUS.</p>
+    <p>Modelos de linguagem aprendem com textos — e os textos disponíveis em escala suficiente para treinamento refletem
+      quem tem acesso à produção escrita de conhecimento médico: predominantemente, pesquisadores de países de alta
+      renda, publicando em inglês, a partir de dados de populações predominantemente brancas, urbanas e com acesso a
+      sistemas de saúde sofisticados. Esse é o corpus que molda o comportamento dos modelos.</p>
+    <p>Quando esses modelos são aplicados a populações afrodescendentes, indígenas, quilombolas, ribeirinhas ou de
+      regiões remotas do Norte e Nordeste brasileiro, operam em um regime de extrapolação, tentando generalizar padrões
+      aprendidos em um determinado contexto para um outro substancialmente diferente.</p>
+    <p>O resultado tende a ser um desempenho inferior, com diagnósticos menos precisos, recomendações menos adequadas e
+      falhas de reconhecimento de apresentações clínicas típicas dessas populações.</p>
+
+    <curso-figura larga titulo="Extrapolação de dados: o desalinhamento demográfico" src="img/a3-extrapolacao.webp"
+      alt="Diagrama de extrapolação de dados, descrito a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>À esquerda, “Cluster 1 (O Treinamento)”: um círculo compacto de pontos escuros, com a legenda “Inglês, alta
+          renda, urbanos, brancos”. Setas partem dele em direção a “Cluster 2 (A Realidade SUS)”: um mapa do Brasil
+          formado por pontos espalhados, com a legenda “Brasil: diversidade étnico-racial, ribeirinhos, quilombolas,
+          variações regionais”, e as setas terminam em marcas de erro. Abaixo: “Modelos aprendem com o texto disponível
+          na internet, refletindo assimetrias globais de poder e produção científica. Aplicar esses modelos em
+          populações sub-representadas reduz drasticamente a acurácia diagnóstica e agrava disparidades.”</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>Os exemplos documentados na literatura são ilustrativos. Algoritmos de detecção de melanoma apresentam acurácia
+      significativamente reduzida em fototipos mais escuros, que são maioria na população brasileira.</p>
+    <p>Modelos de risco cardiovascular desenvolvidos em contextos norte-americanos ou europeus não contemplam variáveis
+      relevantes para o Brasil, como a prevalência de doença de Chagas em comunidades rurais ou de hipertensão arterial
+      com padrões específicos em comunidades quilombolas. Tecnologias de reconhecimento facial utilizadas para
+      identificação de pacientes em hospitais registram taxas de erro desproporcionalmente altas para pessoas negras e
+      pardas, comprometendo até mesmo o acesso ao cuidado.</p>
+
+    <h3>A dupla exclusão e o princípio da equidade do SUS</h3>
+    <p>O conceito de dupla exclusão captura com precisão o problema ético central do viés algorítmico no SUS: populações
+      que já enfrentam barreiras estruturais de acesso ao cuidado — barreiras geográficas, econômicas, linguísticas,
+      culturais — são adicionalmente prejudicadas por sistemas de IA que as discriminam algoritmicamente.</p>
+    <p>A tecnologia que poderia, em princípio, ampliar o acesso e reduzir desigualdades opera, na prática, como um
+      mecanismo adicional de exclusão para as populações mais vulneráveis.</p>
+    <p>O princípio da equidade, fundamento constitucional do SUS, estabelece que o sistema deve dar mais a quem mais
+      precisa — não distribuir de forma igual o que produz resultados desiguais. Adotar sistemas de IA em larga escala
+      no SUS sem avaliação rigorosa de equidade algorítmica é, nessa leitura, contrariar ativamente os valores que dão
+      ao sistema sua razão de existir.</p>
+
+    <curso-figura larga titulo="O princípio da equidade e a ‘Dupla Exclusão’" src="img/a3-dupla-exclusao.webp"
+      alt="Diagrama da dupla exclusão, descrito a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>Círculos concêntricos: no centro, “Acesso ao cuidado ideal”; ao redor, o anel “Populações com barreiras
+          estruturais (geográficas e econômicas)”, com figuras de pessoas; setas laranja e sinais de alerta empurram
+          essas pessoas para fora, sob o título “A Dupla Exclusão”. Quadro de texto: “O SUS fundamenta-se na equidade —
+          dar mais a quem mais precisa. A IA sem calibração demográfica faz o oposto: populações que já enfrentam
+          barreiras de acesso são adicionalmente penalizadas por um viés algorítmico que as discrimina.”</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <h3>A dimensão linguística do viés</h3>
+    <p>Há ainda uma dimensão do viés algorítmico especialmente relevante para o contexto brasileiro e pouco discutida na
+      literatura nacional: a dimensão linguística. Modelos treinados predominantemente em inglês têm desempenho inferior
+      em português — e ainda mais inferior quando confrontados com variantes regionais, registros orais, gírias e
+      marcadores de fala coloquial que caracterizam a comunicação de muitos usuários do SUS com os profissionais de
+      saúde.</p>
+
+    <curso-figura larga titulo="A barreira invisível do viés linguístico" src="img/a3-vies-linguistico.webp"
+      alt="Mapa do Brasil com ondas sonoras, descrito a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>À esquerda, uma onda sonora regular rotulada “Inglês (treinamento)”. Ela segue sobre um mapa do Brasil, onde
+          se fragmenta em várias ondas rotuladas com gírias, sotaques, regionalismos e regiões (Nordeste, Sul, Sudeste),
+          com marcas de ruptura. Rótulo: “Português: regionalismos, gírias, registros orais”. Abaixo: “Modelos treinados
+          primariamente em inglês sofrem degradação de desempenho em português. Essa falha se agrava criticamente diante
+          das variantes regionais e marcadores de fala coloquial da população brasileira. A diversidade cultural
+          torna-se, para a máquina, um fator de risco.”</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>Quando um paciente da periferia de Recife, do interior do Maranhão ou de uma comunidade indígena do Amazonas
+      descreve seus sintomas com o vocabulário e a cadência de sua região, e esse relato é processado por um sistema de
+      IA com baixo desempenho nesse registro linguístico, o risco de má interpretação é real. A diversidade linguística
+      do Brasil não é apenas uma riqueza cultural; é um fator de risco para viés em sistemas de IA que não foram
+      desenvolvidos com tal diversidade em mente.</p>
+
+    <curso-figura larga titulo="Uso qualificado de IA" src="img/a3-uso-qualificado.webp"
+      alt="IA generativa mais supervisão crítica igual a cuidado responsável, descrito a seguir."
+      fonte="Elaborado pelo autor (2026). Imagem gerada com auxílio de IA">
+      <curso-audiodescricao>
+        <p>Equação visual: “IA Generativa (ferramenta estatística)” mais “Supervisão Crítica (raciocínio clínico)” igual
+          a “Cuidado Responsável”, representado por um escudo com uma cruz. Abaixo: “A inteligência artificial não
+          substitui a responsabilidade ética, o vínculo com o paciente ou o julgamento científico. Proteger o paciente
+          não significa rejeitar a tecnologia, mas dominá-la com profundo discernimento estrutural.”</p>
+      </curso-audiodescricao>
+    </curso-figura>
+  </curso-pagina>
+
+  <script src="../assets/js/curso.js"></script>
+</body>
+
+</html>

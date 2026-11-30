@@ -4,7 +4,8 @@
    </curso-carrossel>
    Slides com setas laterais (sem troca automática). O conteúdo de cada
    item pode ter texto, listas e <curso-figura>.
-   "centralizado" centraliza o texto dos slides (slides curtos, só de texto). */
+   "centralizado" centraliza o texto dos slides (slides curtos, só de texto).
+   "claro": slides brancos com sombra (ex.: imagem ao lado do texto, com .midia). */
 (function () {
   const { Componente, definir, icone, novoId, lerItens, criar } = window.Curso;
 
@@ -26,7 +27,7 @@
         <button class="carrossel__seta carrossel__seta--${direcao}" type="button" data-bs-target="#${id}"
           data-bs-slide="${direcao === 'esq' ? 'prev' : 'next'}" aria-label="${rotulo}">${icone(nomeIcone)}</button>`;
 
-      const carrossel = criar('div', `carrossel carousel slide ${this.hasAttribute('centralizado') ? 'carrossel--centralizado' : ''}`);
+      const carrossel = criar('div', `carrossel carousel slide ${this.hasAttribute('centralizado') ? 'carrossel--centralizado' : ''} ${this.hasAttribute('claro') ? 'carrossel--claro' : ''}`);
       carrossel.id = id;
       carrossel.setAttribute('aria-roledescription', 'carrossel');
       carrossel.append(criar('div', 'carousel-inner', slides));

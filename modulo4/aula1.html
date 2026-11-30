@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="../assets/css/curso.css">
+</head>
+
+<body>
+  <curso-pagina>
+    <h1>O paciente com a chegada da IA</h1>
+
+    <p>Considere a seguinte situação:</p>
+
+    <curso-figura larga src="img/a1-marta-quadrinho.webp"
+      alt="História em quadrinhos “Marta tem uma grave doença!”, descrita a seguir.">
+      <curso-audiodescricao>
+        <p>História em quadrinhos com o título “Marta tem uma grave doença!”, em quatro quadros. 1: Marta tem 38 anos, é
+          professora da rede municipal e está sentada na sala de espera da UBS há quarenta minutos. 2: uma médica, na
+          porta do consultório, diz “Você vai chamá-la para a consulta”. 3: sentada, Marta segura um caderno com uma
+          lista numerada e pensa “Câncer???” e “Intolerância???”. 4: em primeiro plano, o caderno de Marta com cinco
+          hipóteses — intolerância à lactose, síndrome do intestino irritável, gastrite, pancreatite e câncer
+          pancreático em estágio inicial — e a anotação circulada “encaminhar com urgência ao especialista”; Marta pensa
+          “E agora?”.</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <p>Marta passou as últimas três noites conversando com um chatbot de IA. Acordou decidida em ir até a UBS já com a
+      lista pronta “para não perder tempo”. Antes da médica realizar qualquer pergunta, ela já foi abrindo o seu caderno
+      e passando os diagnósticos.</p>
+    <p>Antes de começarmos este módulo, vale uma reflexão: quantas Martas você já recebeu este mês? Quantas vezes a
+      primeira frase do paciente, na consulta, foi sobre uma busca em IA, e não sobre o sintoma em si? Quantas vezes
+      você notou, ao longo da conversa, que algo do que o paciente trazia parecia bem articulado, mas não fazia sentido
+      para a história clínica?</p>
+    <p>O paciente que chega com IA é um cenário que está se tornando o padrão. E ele exige, do profissional de saúde,
+      três competências:</p>
+    <ul class="lista-setas">
+      <li>Entender o fenômeno: o que está acontecendo com o mundo.</li>
+      <li>Reconhecer os riscos: autodiagnóstico, automedicação, atraso na busca por cuidado.</li>
+      <li>Lidar com um novo perfil de pacientes: Martas e muitos outros pacientes que chegam com diagnósticos formados.
+      </li>
+    </ul>
+    <p>O uso de chatbots de IA para questões de saúde deixou de ser fenômeno restrito a usuários de tecnologia. Em
+      pesquisa nacional norte-americana com adultos atendidos em diferentes contextos, 49% dos pacientes que recebem
+      cuidado em consultórios e clínicas relataram ter usado fontes interativas de informação on-line para questões de
+      saúde no semestre anterior, incluindo chatbots como o ChatGPT. Esse número subiu para 67% entre usuários de
+      pronto-atendimento (Ayo-Ajibola <i>et al.</i>, 2025).</p>
+    <p>Em revisão recente, esse fenômeno tem sido descrito como uma “transição silenciosa”. Pacientes que antes
+      recorriam ao Google, em três anos passaram a usar chatbots como porta de entrada para informações de saúde, sem
+      que serviços de saúde, conselhos profissionais e gestores tivessem tido tempo de se preparar (Aljamaan <i>et
+        al.</i>, 2024).</p>
+    <p>No Brasil, dados específicos sobre uso de IA generativa por pacientes ainda são escassos, mas há três sinais
+      indiretos:</p>
+    <ul class="lista-setas">
+      <li>O crescimento do letramento digital geral da população, com mais de 80% dos domicílios brasileiros conectados
+        à internet em 2024 (CGI.br, 2024).</li>
+      <li>O aumento expressivo de buscas pelo termo “ChatGPT sintomas” no Google Trends (ranking de termos mais buscados
+        no Google) desde dezembro de 2022.</li>
+      <li>Relatos consistentes em comunidades de prática de saúde da família, em encontros de coordenadores e em fóruns
+        de profissionais de saúde, de aumento do número de consultas em que o paciente chega com informação ou
+        autodiagnóstico prévio gerado por IA.</li>
+    </ul>
+
+    <curso-caixa tipo="refletir">
+      <p>Pense no seu serviço. Em quanto tempo, na sua percepção, você passou a receber pacientes mencionando ChatGPT,
+        Gemini ou similares? Ou quantas vezes você percebeu que os pacientes tinham informações objetivas sobre
+        diagnóstico e conduta? E o que mudou na sua rotina de consulta por causa disso?</p>
+    </curso-caixa>
+
+    <p>A literatura sobre o uso de chatbots por pacientes vem identificando perfis de usuários e suas motivações. Vamos
+      olhar isso com calma, porque entender quem usa e por que usa é o primeiro passo para fazer perguntas certas na
+      consulta.</p>
+
+    <curso-tabela listrada fonte="Elaborado pelo autor (2026)">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Perfil do paciente</th>
+            <th scope="col">O que motiva o uso</th>
+            <th scope="col">O que isso implica para você</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Pacientes com acesso restrito à atenção primária</th>
+            <td>Demora para conseguir consulta, dificuldade de transporte, longa fila de espera.</td>
+            <td>A IA está preenchendo um vazio do sistema. O paciente não está lhe substituindo, está esperando você
+              ficar disponível.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pacientes com sintomas estigmatizados ou íntimos</th>
+            <td>Vergonha de falar diretamente sobre sexualidade, saúde mental, dependência química.</td>
+            <td>O chatbot oferece um espaço sem julgamento. Cabe ao profissional construir, na consulta, um ambiente
+              equivalente.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pacientes com doenças crônicas</th>
+            <td>Necessidade de entender exames, prognóstico, ajustes de medicação no dia a dia.</td>
+            <td>O paciente quer ser parceiro do cuidado. A IA serve como ponte de letramento.</td>
+          </tr>
+          <tr>
+            <th scope="row">Cuidadores familiares</th>
+            <td>Sobrecarga, dúvidas que aparecem fora do horário de atendimento, busca por orientação imediata.</td>
+            <td>A IA atende uma demanda que o serviço de saúde dificilmente cobriria com a mesma rapidez.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pacientes com alto letramento e curiosidade</th>
+            <td>Vontade de chegar à consulta mais informado, senso de protagonismo no cuidado.</td>
+            <td>O paciente espera diálogo qualificado. Reduzir tudo a “isso é informação errada da internet” tende a
+              deteriorar o vínculo.</td>
+          </tr>
+          <tr>
+            <th scope="row">Pacientes ansiosos</th>
+            <td>Necessidade de obter resposta rápida para sintomas que assustam.</td>
+            <td>O chatbot, paradoxalmente, pode reforçar a ansiedade. É o caso de Marta.</td>
+          </tr>
+        </tbody>
+      </table>
+    </curso-tabela>
+
+    <curso-nota>
+      <p>Um ponto importante é reconhecer se os pacientes estão utilizando IA. Outro ponto é perguntar por que ele está
+        usando e o que está procurando ali que não encontra no serviço de saúde.</p>
+    </curso-nota>
+
+    <p>Um estudo recente mostrou que pacientes com acesso regular à atenção primária usam menos chatbots para
+      autodiagnóstico do que pacientes sem fonte de cuidado habitual (Ayo-Ajibola <i>et al.</i>, 2025). Isso quer dizer
+      que, quando o serviço de saúde se aproxima da pessoa, a IA tende a ocupar um lugar mais complementar e menos
+      substitutivo.</p>
+
+    <h2>O que muda quando o “Dr. Google” vira “Dr. ChatGPT”?</h2>
+    <p>Pacientes consultam fontes de informação fora do consultório há muito tempo. Houve a era das revistas, das
+      enciclopédias sobre a mesinha de cabeceira, dos grupos do WhatsApp com receitas de familiares, do Dr. Google. O
+      fenômeno em si não é novo. O que muda agora, com chatbots de IA generativa, é a forma como essa informação chega
+      ao paciente. E essa diferença importa para a sua prática.</p>
+
+    <curso-carrossel claro>
+      <curso-item>
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-dr-google.webp" alt="">
+          <div>
+            <p class="carrossel__titulo">Dr Google</p>
+            <p>Na era do Dr. Google, o paciente recebia uma lista de páginas, cada uma com tom próprio, com fontes
+              identificáveis (ou não), e cabia a ele filtrar. Isso gerava confusão, mas também alguma resistência
+              cognitiva. Era visível que a origem era um amontoado de fontes diferentes.</p>
+          </div>
+        </div>
+      </curso-item>
+      <curso-item>
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-dr-chatGPT.webp" alt="">
+          <div>
+            <p class="carrossel__titulo">Dr ChatGPT</p>
+            <p>Na era do Dr. ChatGPT, a IA entrega uma resposta única, fluente, em tom de “alguém que sabe”. A resposta
+              vem com formato de diálogo, com aparente compreensão do que o paciente perguntou, com seguimento (“e como
+              você se sente em relação a isso?”) e com sugestões personalizadas. O paciente sai da conversa com a
+              sensação de ter sido escutado.</p>
+          </div>
+        </div>
+      </curso-item>
+    </curso-carrossel>
+
+    <p>Essa diferença produz efeitos práticos na consulta que você vai conduzir. Três efeitos principais têm sido
+      descritos (Mistry, 2026):</p>
+
+    <curso-carrossel>
+      <curso-item titulo="O paciente chega com mais confiança no que traz.">
+        <p>A resposta única do chatbot é mais convincente do que a lista do Google. Isso pode soar como teimosia ou como
+          falta de abertura, quando, na verdade, é o efeito da forma como a informação foi entregue.</p>
+      </curso-item>
+      <curso-item titulo="O paciente espera ser ouvido com a mesma profundidade.">
+        <p>Se a IA fez perguntas de seguimento, ele espera que você faça. Se a IA reformulou e validou a fala dele, ele
+          espera o mesmo. Profissionais com tempo de consulta apertado podem ser percebidos como menos atentos, mesmo
+          sem terem mudado nada na própria escuta.</p>
+      </curso-item>
+      <curso-item titulo="O paciente, em muitos casos, traz não só a informação, mas um plano de ação">
+        <p>O chatbot tende a fechar a resposta com sugestões concretas (“considere procurar um
+          especialista”, “considere fazer estes exames”, “considere ajustar esta medicação”). Discutir com o paciente em
+          consulta passa a envolver, com frequência, desconstruir um plano já formulado, e não apenas oferecer um plano
+          novo.</p>
+      </curso-item>
+    </curso-carrossel>
+
+    <p>Uma meta-análise analisou 15 estudos comparando respostas de chatbots de IA (sobretudo ChatGPT 3.5 e 4) com
+      respostas de profissionais de saúde a perguntas de pacientes. O resultado foi que 13 dos 15 estudos avaliaram as
+      respostas da IA como mais empáticas do que as dos profissionais. A diferença padronizada foi de 0,87 em favor da
+      IA, o equivalente a um aumento de aproximadamente dois pontos numa escala de 10 pontos (Howcroft <i>et al.</i>,
+      2025).</p>
+    <p>O dado não significa que a IA “é mais empática”, dado que estudos como esse avaliam empatia percebida em
+      respostas escritas, sem linguagem não verbal, sem continuidade longitudinal, sem responsabilidade clínica.
+      Significa, porém, que, em texto, o chatbot consegue oferecer algo que o paciente reconhece como acolhimento. Esse
+      é um dado que o profissional precisa absorver com humildade e usar como pista para sua própria prática.</p>
+
+    <h2>O que o paciente faz na IA antes da consulta?</h2>
+    <p>Em estudo qualitativo recente sobre pacientes que usam chatbots de IA antes de buscar atendimento, Shahsavar e
+      Choudhury (2023) identificaram uma trajetória típica em cinco etapas. Vamos descrever essa trajetória usando Marta
+      como exemplo.</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Etapa 1: Percepção do sintoma">
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-etapa1.webp" alt="">
+          <p>Marta começou a sentir desconforto abdominal há três semanas. Inicialmente, atribuiu ao estresse de fim de
+            bimestre na escola onde leciona. Não consultou ninguém.</p>
+        </div>
+      </curso-item>
+      <curso-item titulo="Etapa 2: Gatilho de busca">
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-etapa2.webp" alt="">
+          <p>Há dez dias, o desconforto piorou e veio acompanhado de náusea matinal. À noite, Marta abriu o ChatGPT.
+            Começou perguntando: “o que pode causar dor abdominal e enjoo de manhã” e foi descrevendo características da
+            dor à medida que o chatbot perguntava mais detalhes.</p>
+        </div>
+      </curso-item>
+      <curso-item titulo="Etapa 3: Aprofundamento e diálogo">
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-etapa3.webp" alt="">
+          <p>Marta passou cerca de 40 minutos conversando com a IA. O chatbot listou hipóteses, fez perguntas de
+            seguimento, sugeriu exames possíveis, mencionou diagnósticos diferenciais. Em determinado momento, falou em
+            “atenção especial caso a dor seja persistente, dado que tumores pancreáticos podem se apresentar dessa forma
+            em estágio inicial”. Marta dormiu mal naquela noite.</p>
+        </div>
+      </curso-item>
+      <curso-item titulo="Etapa 4: Validação e busca por confirmação">
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-etapa4.webp" alt="">
+          <p>Nos dias seguintes, Marta voltou ao chatbot três vezes, sempre com novas perguntas. Em duas dessas
+            conversas, perguntou diretamente “qual a probabilidade de ser câncer de pâncreas”. O chatbot respondeu, em
+            todas as ocasiões, com prudência, recomendando avaliação médica, mas a hipótese diagnóstica grave continuou
+            na cabeça de Marta.</p>
+        </div>
+      </curso-item>
+      <curso-item titulo="Etapa 5: Marcação da consulta">
+        <div class="midia">
+          <img class="midia__imagem" src="img/a1-etapa5.webp" alt="">
+          <p>Marta marcou a consulta na UBS de seu bairro. Antes de ir, preparou o caderno com anotações organizadas,
+            justamente para “não perder a hora”. O caderno é, em parte, fruto da ansiedade e, em parte, uma estratégia
+            legítima de comunicação. Ela quer ser ouvida e está se preparando para isso.</p>
+        </div>
+      </curso-item>
+    </curso-acordeao>
+
+    <p>Isso pode ter acontecido recentemente com algum paciente que passou por você, ou seja, o paciente chegou com
+      informação prévia de IA. Tente traçar essa trajetória de cinco etapas desse paciente e você vai entender melhor o
+      que ele pensa. Em qual etapa o paciente está, agora, sentado na sua frente? Etapa 4, ansioso, ainda em validação?
+      Etapa 5, com plano pronto e querendo aprovação? Etapa 2, com dúvidas iniciais? A conduta muda.</p>
+
+    <h3>E, por que o paciente confia no chatbot?</h3>
+    <p>Não devemos criticar o paciente que confia no chatbot. Vale entender por que a confiança é razoável do ponto de
+      vista dele.</p>
+    <ul class="lista-setas">
+      <li><strong>Disponibilidade:</strong> o chatbot está disponível 24 horas, todos os dias. A UBS, na melhor das
+        hipóteses, está aberta de segunda a sexta, em horário comercial. Para uma mãe que percebe febre na criança às
+        22h de um domingo, a IA é o único interlocutor disponível. Não há concorrência real.</li>
+      <li><strong>Ausência de julgamento:</strong> o chatbot não comenta o motivo da pergunta, não solta indiretas, não
+        suspira ao ouvir a queixa, não diz “isso não é nada”. Para temas sensíveis (saúde mental, sexualidade, uso de
+        substâncias, ideação suicida, comportamentos de risco), o paciente percebe que pode falar abertamente.</li>
+      <li><strong>Tempo ilimitado:</strong> o chatbot não tem um próximo paciente esperando. O paciente pode descrever
+        sintomas em detalhes, fazer dez perguntas de seguimento, voltar atrás, retomar o assunto. Para pacientes com
+        baixo letramento em saúde, esse tempo (que muitas vezes é restrito em consultas) é precioso.</li>
+      <li><strong>Clareza de linguagem:</strong> o chatbot adapta a linguagem ao usuário. Se o paciente escreve com
+        erros e palavras simples, a resposta vem em palavras simples. Se escreve com termos técnicos, a resposta
+        acompanha. Profissionais de saúde têm dificuldade conhecida de adaptar registro de linguagem, fenômeno descrito
+        na literatura de comunicação clínica (Stewart <i>et al.</i>, 2024).</li>
+      <li><strong>Tom acolhedor:</strong> o chatbot acolhe, valida, parafraseia, devolve a fala do paciente em uma
+        versão organizada. Profissionais sobrecarregados, com tempo apertado e cansados, podem oferecer menos disso
+        (Howcroft <i>et al.</i>, 2025).</li>
+    </ul>
+    <p>A IA não está vencendo o profissional de saúde em competência clínica. A IA tem demonstrado competência em três
+      dimensões da experiência do paciente, que são acesso, escuta percebida e tempo. É isso que o profissional precisa
+      olhar com seriedade para reorganizar sua prática.</p>
+    <p>O chat se torna ainda mais atrativo quando o acesso à APS é mais difícil, como em municípios com grande
+      dificuldade de marcação, em áreas de longas distâncias, em territórios com equipes desfalcadas. <strong>Nesses
+        contextos, a IA está cobrindo ausências</strong>.</p>
+    <p>Profissionais que atuam nessas realidades precisam dialogar com o uso de IA pelos pacientes desde já, ainda que
+      eles não explicitem abertamente a utilização. Isso tem sido chamado de “transição silenciosa”, uma mudança que
+      aconteceu sem que o sistema de saúde tivesse percebido (Aljamaan <i>et al.</i>, 2024).</p>
+    <p>Veja a seguir, três situações que você deve começar a pensar:</p>
+
+    <h3>Situação 1:</h3>
+    <p>Uma professora de 38 anos chega à consulta com uma lista de cinco diagnósticos possíveis para uma dor abdominal
+      de três semanas. A lista foi montada em conversas com um chatbot.</p>
+    <curso-cartoes>
+      <curso-item titulo="O que essa situação representa?">
+        <p>Transparente, auditável, fácil de justificar para gestores e auditorias.</p>
+      </curso-item>
+    </curso-cartoes>
+
+    <h3>Situação 2:</h3>
+    <p>Um homem de 52 anos, diabético e hipertenso, acompanhado há anos pela mesma equipe, chega com um plano alimentar
+      pronto e a intenção de reduzir a metformina por conta própria. Não conta, de início, de onde veio a ideia.</p>
+    <curso-cartoes>
+      <curso-item titulo="O que essa situação representa?">
+        <p>É um exemplo de autocuidado mal-informado dentro de uma relação clínica de longa data.</p>
+      </curso-item>
+    </curso-cartoes>
+
+    <h3>Situação 3:</h3>
+    <p>Uma mãe de 32 anos já deu a primeira dose de amoxicilina à filha de 6 anos, por sugestão da IA, para uma “otite”.
+    </p>
+    <curso-cartoes>
+      <curso-item titulo="O que essa situação representa?">
+        <p>Esse é um exemplo de automedicação orientada por chatbot.</p>
+      </curso-item>
+    </curso-cartoes>
+
+    <curso-caixa tipo="refletir">
+      <p>Para cada situação, pense por 30 segundos. Como você abriria a consulta? Que pergunta faria primeiro? Guarde
+        sua resposta, porque a próxima seção traz estratégias da literatura para comparar.</p>
+    </curso-caixa>
+
+    <p>Algumas considerações sobre as situações são importantes de pontuar.</p>
+    <ul class="lista-setas">
+      <li><strong>Você sabe que o fenômeno é massivo e crescente.</strong> Em pesquisa norte-americana recente, cerca de
+        metade dos adultos atendidos em clínicas relatou uso de IA para questões de saúde no semestre anterior. No
+        Brasil, dados específicos ainda são escassos, mas todos os sinais indiretos apontam para uma transição
+        silenciosa que já chegou ao SUS.</li>
+      <li><strong>Você compreende porque o paciente confia:</strong> disponibilidade, ausência de julgamento, tempo
+        ilimitado, clareza de linguagem e tom acolhedor são as cinco razões mais consistentes na literatura. Em uma
+        meta-análise de 15 estudos, respostas de chatbots foram consideradas mais empáticas do que as de profissionais.
+        Esse dado exige reflexão sobre a própria prática.</li>
+      <li><strong>Você reconhece os cinco estágios típicos da trajetória de um paciente que chega após consulta prévia
+          com IA</strong>, percepção do sintoma, gatilho de busca, aprofundamento, validação e marcação. Saber em qual
+        estágio está o paciente sentado na sua frente, muda a forma de abrir a consulta.</li>
+    </ul>
+
+    <h2>Riscos do uso de IA pelo paciente</h2>
+    <p>Os riscos do uso de IA pelos pacientes não estão apenas nos erros cometidos pelos chatbots. Eles também envolvem:
+    </p>
+    <ul class="lista-setas">
+      <li>Informações corretas para a maioria das situações, mas inadequadas para aquele paciente em particular.</li>
+      <li>Tanto as informações que o chatbot apresenta explicitamente quanto aquelas que ele pode sugerir ou insinuar.
+      </li>
+      <li>Os efeitos sobre o cuidado em saúde, aproximando o paciente do cuidado em alguns casos ou afastando-o dele em
+        outros.</li>
+    </ul>
+    <p>Para organizar a discussão, vamos trabalhar o mapa do risco, que apresenta cinco grandes categorias.</p>
+
+    <h3 class="h3--azul">Risco 1: erro de informação</h3>
+    <p>O chatbot fornece respostas factualmente incorretas como dose errada de medicação, diagnóstico que não se aplica
+      ao quadro, conduta desatualizada.</p>
+    <p>Você já leu sobre alucinações, então o conceito é familiar. O que cabe destacar agora é o tipo específico de erro
+      que aparece em conteúdos clínicos buscados por pacientes.</p>
+    <p>Em revisão recente, Whittaker e Sun (2025) analisaram 23 estudos que avaliaram qualidade e legibilidade de
+      respostas de chatbots a perguntas frequentes de pacientes. A maioria das respostas (cerca de 70%) foi avaliada
+      como factualmente correta. Cerca de 20% apresentaram imprecisões clinicamente relevantes. Cerca de 10% continha
+      erros graves, com potencial de dano direto se seguidos sem revisão profissional. Sendo assim, os autores destacam
+      três padrões de erro:</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Doses imprecisas">
+        <p>O chat apresenta a indicação de doses imprecisas, especialmente em pediatria, quando a dose depende do peso.
+          O chatbot tende a fornecer cálculos plausíveis, mas com pequenas variações em mg/kg que podem ser clinicamente
+          importantes. Antibióticos, antipiréticos, anti-inflamatórios são os exemplos mais frequentes.</p>
+      </curso-item>
+      <curso-item titulo="Contraindicações omitidas">
+        <p>O chatbot recomenda uma conduta sem perguntar sobre condições de base. Anti-inflamatório para paciente que
+          poderia ter doença renal crônica. Descongestionante para hipertenso. Suplemento de potássio para paciente em
+          uso de inibidor da ECA. O sistema responde à pergunta feita, porém sem investigar o contexto.</p>
+      </curso-item>
+      <curso-item titulo="Protocolos desatualizados ou de contexto diferente">
+        <p>O chatbot mistura diretrizes de diferentes países, anos e populações. Pode citar uma recomendação americana
+          de 2018 que já foi atualizada, ou aplicar a um idoso uma recomendação para população adulta. No Brasil, o
+          problema é maior, porque protocolos brasileiros raramente estão entre as fontes de treinamento dos modelos.
+        </p>
+      </curso-item>
+    </curso-acordeao>
+
+    <p>Clique no botão para conhecer o caso clínico.</p>
+    <curso-revelar icone="clipboard2-pulse"
+      titulo="Paciente de 6 anos, sexo feminino. Filha de mãe solo, de 32 anos, diarista.">
+      <p><strong>Caso:</strong><br>Sábado à noite, sua filha começou com dor de ouvido e febre. Ela foi até a UPA,
+        encontrou fila de duas horas e desistiu. Voltou para casa, abriu a IA do WhatsApp no celular e descreveu os
+        sintomas.</p>
+      <ul>
+        <li>O chatbot perguntou se havia secreção, se a criança puxava o ouvido, se o sono estava prejudicado. Ela
+          respondeu “sim” para tudo.</li>
+        <li>O chatbot sugeriu otite média aguda como hipótese mais provável e mencionou que amoxicilina 50 mg/kg/dia,
+          dividida em duas doses, costuma ser a primeira escolha.</li>
+        <li>A mãe tinha amoxicilina em casa, sobra de tratamento anterior. Pesou sua filha mentalmente, calculou a dose
+          por aproximação e deu a primeira dose por volta de 22h.</li>
+      </ul>
+      <p>Quando chega à UBS com sua filha na segunda-feira, três pontos precisam ser avaliados pelo profissional.</p>
+      <ul>
+        <li>O diagnóstico está correto?</li>
+        <li>A dose está correta para a criança?</li>
+        <li>O tratamento já iniciado vai precisar de ajuste?</li>
+      </ul>
+      <p>Porém, há outro ponto, talvez o mais importante: a mãe não fez isso por irresponsabilidade. Fez porque o
+        sistema falhou em oferecer acesso no sábado à noite e a IA preencheu o vazio. A consulta de segunda-feira não
+        pode ser só sobre a otite. Tem que ser, também, sobre o que aquela mãe vai fazer da próxima vez.</p>
+    </curso-revelar>
+
+    <h3 class="h3--azul">Risco 2: ansiedade amplificada</h3>
+    <p>O chatbot lista possibilidades plausíveis, o paciente fixa-se na mais grave. Cibercondria por IA. A cibercondria,
+      ansiedade induzida pela busca on-line por informações de saúde, é descrita na literatura desde os anos 2000. Com a
+      chegada dos chatbots, o fenômeno ganhou características novas, descritas como cibercondria por IA (Gu; Zang,
+      2025).</p>
+    <p>Três mecanismos explicam por que o chatbot tende a amplificar a ansiedade do paciente predisposto:</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Listagem exaustiva de hipóteses">
+        <p>Quando perguntado sobre um sintoma, o chatbot tipicamente lista várias causas possíveis, das mais comuns às
+          mais raras. A intenção é técnica e razoável. O efeito, para o paciente ansioso, é que ele se fixa na hipótese
+          mais grave da lista.</p>
+      </curso-item>
+      <curso-item titulo="Linguagem de cautela mal lida">
+        <p>Frases como “atenção especial para descartar…” ou “embora pouco provável, considere…” são lidas pelo paciente
+          como confirmação. A IA está, na verdade, sendo prudente do ponto de vista médico-legal. O paciente lê como
+          sinal de alarme. A diferença de leitura é radical.</p>
+      </curso-item>
+      <curso-item titulo="Loop de validação">
+        <p>O paciente, ansioso, volta ao chatbot várias vezes, fazendo a mesma pergunta de formas diferentes, esperando
+          por uma resposta tranquilizadora. A cada interação, a IA repete a estrutura de “embora pouco provável,
+          considere descartar”, o que reforça a impressão de que a hipótese grave permanece “em aberto”. O paciente sai
+          do chatbot mais ansioso do que entrou.</p>
+      </curso-item>
+    </curso-acordeao>
+
+    <p>Um estudo demonstrou que pacientes com tendência prévia à ansiedade de saúde apresentaram aumento mensurável de
+      sintomas de ansiedade após sessões de 30 minutos com chatbot sobre sintomas próprios. O efeito foi mais acentuado
+      em horários noturnos e em mulheres com escolaridade superior (Wieczorek <i>et al.</i>, 2025).</p>
+    <p>Para a APS, esse risco tem consequências práticas. Pacientes com cibercondria por IA tendem a chegar à UBS com
+      pedido explícito de exames complementares específicos, em tom de urgência. A negociação de plano diagnóstico passa
+      a envolver, também, manejo da ansiedade.</p>
+
+    <h3 class="h3--azul">Risco 3: atraso na busca de cuidado</h3>
+    <p>O paciente, tranquilizado pela IA, demora a procurar atendimento. Quando chega, a janela terapêutica encolheu.
+      Esse é o risco menos visível na consulta, mas o mais grave em desfecho.</p>
+    <p>O paciente que consultou a IA foi tranquilizado por ela e adiou a busca por cuidado, chegando ao serviço mais
+      tarde do que chegaria sem a IA. O profissional, quando finalmente atende, pode não perceber que o atraso ocorreu,
+      porque o paciente apresenta o caso como se tivesse buscado ajuda no tempo certo.</p>
+    <p>A linguagem do chatbot que produz esse efeito costuma ser leve e plausível. Frases como “isso pode ser benigno,
+      geralmente melhora com mudanças de hábito” ou “se a dor for leve e intermitente, costuma ser funcional” não são
+      incorretas em sentido absoluto. Elas refletem médias estatísticas. O problema é que aquele paciente específico,
+      naquele momento, pode estar do lado errado da média.</p>
+    <p>Pesquisa sobre busca por informação de saúde mostra que pacientes tendem a aceitar com mais facilidade respostas
+      tranquilizadoras (Aljamaan <i>et al.</i>, 2024). É um viés humano comum, presente também antes da era da IA. A
+      diferença, agora, é que a fonte é uma só, com tom de autoridade, fluente e personalizada. A resposta
+      tranquilizadora ganha peso desproporcional.</p>
+
+    <p>Clique no botão para conhecer o caso clínico.</p>
+    <curso-revelar icone="clipboard2-pulse" titulo="Paciente do sexo masculino, 47 anos, motorista.">
+      <p><strong>Caso:</strong><br>Paciente chega à UBS com história de seis meses de tosse, perda de peso e cansaço.
+        Quando perguntado sobre tempo de evolução, conta, espontaneamente, que consultou o ChatGPT três vezes nos
+        últimos meses.</p>
+      <ul>
+        <li>Nas três vezes, descreveu cansaço e perda de peso sem mencionar tosse persistente.</li>
+        <li>Recebeu respostas como “considere ajustar sono, alimentação, atividade física” e “se sintomas persistirem
+          por mais de algumas semanas, consulte um profissional”.</li>
+        <li>O paciente leu as respostas como permissão para esperar mais um mês, e mais outro, e mais outro. O
+          diagnóstico final foi câncer pulmonar avançado.</li>
+      </ul>
+      <p>Não há como atribuir o desfecho a uma única causa. O paciente, sozinho, também teria adiado por outros motivos.
+        O sistema de saúde, com fila de marcação, também contribuiu. A linguagem da IA, no entanto, ofereceu uma camada
+        adicional de adiamento. Ela disse “considere consultar se persistir”, mas não disse “tosse, perda de peso e
+        cansaço por mais de três semanas merecem avaliação rápida”.</p>
+      <p>Como o profissional pode reconhecer esse risco no caso concreto? Algumas perguntas, feitas com cuidado e sem
+        julgamento, ajudam:</p>
+      <ul>
+        <li>Há quanto tempo esses sintomas começaram?</li>
+        <li>Você procurou ajuda antes? O que aconteceu?</li>
+        <li>Você buscou informação em algum lugar antes de vir?</li>
+        <li>Houve algum momento em que você pensou que precisava vir, mas acabou esperando?</li>
+        <li>O que pesou na decisão?</li>
+      </ul>
+      <p>Essas perguntas precisam ser feitas em tom de curiosidade legítima, sem repreensão. O objetivo não é
+        responsabilizar o paciente pelo atraso, mas sim entender a trajetória, identificar o que o tranquilizou
+        indevidamente e, depois, oferecer orientação útil para a próxima vez.</p>
+    </curso-revelar>
+
+    <h3 class="h3--azul">Risco 4: automedicação baseada em IA</h3>
+    <p>O paciente inicia tratamento por conta própria a partir de orientação do chatbot. Dose, duração, indicação podem
+      estar erradas. A automedicação é um problema antigo no Brasil, com uma cultura forte de “remédio da farmácia” e
+      padrões de prescrição leiga consolidados. A IA generativa adiciona uma camada nova a esse cenário. Antes, o
+      paciente comprava o que a vizinha indicava ou o que a balconista sugeria. Agora, em muitos casos, ele chega à
+      farmácia com a recomendação por escrito, validada por um sistema que ele percebe como técnico.</p>
+    <p>Três padrões de automedicação por IA são frequentemente descritos:</p>
+    <ul class="lista-setas">
+      <li><span class="lista-setas__num"><strong>1.</strong></span> Paciente que reaproveita sobras de medicamento da
+        casa, com a IA confirmando a indicação.</li>
+      <li><span class="lista-setas__num"><strong>2.</strong></span> Paciente que vai à farmácia pedir o medicamento
+        mencionado pela IA. Em muitos casos, são medicamentos isentos de prescrição ou que o balconista vende mesmo sem
+        receita. Exp.: Anti-inflamatórios, anti-histamínicos, corticoides, descongestionantes.</li>
+      <li><span class="lista-setas__num"><strong>3.</strong></span> Paciente que ajusta por conta própria medicação já
+        prescrita por profissional. Reduz a dose porque a IA mencionou efeitos colaterais. Suspende a medicação
+        temporariamente porque a IA falou em “considerar pausa em casos específicos”. Aumenta a dose porque “a IA disse
+        que a dose pode ser ajustada conforme a resposta”.</li>
+    </ul>
+
+    <curso-revelar icone="clipboard2-pulse"
+      titulo="Paciente do sexo feminino, 68 anos, com hipertensão e doença renal crônica leve, em uso de losartana.">
+      <p><strong>Caso:</strong><br>A senhora apresentou dor lombar por má postura. Consultou a IA, que respondeu de
+        forma genérica: “para dor lombar de causa mecânica, anti-inflamatórios como ibuprofeno costumam ajudar; converse
+        com seu médico se houver doenças prévias”.</p>
+      <p>A paciente leu “se houver doenças prévias” como “se você se sentir mal”. Comprou ibuprofeno e tomou três
+        comprimidos ao dia por uma semana. Chegou à UBS na revisão de rotina com piora da função renal e elevação
+        pressórica.</p>
+      <ul>
+        <li>O chatbot, do ponto de vista técnico, não cometeu erro grave. Recomendou conversa com profissional se
+          houvesse doenças prévias.</li>
+        <li>O problema foi que a paciente não tinha letramento em saúde para reconhecer que sua doença renal crônica,
+          mesmo leve, era exatamente o tipo de “doença prévia” mencionada.</li>
+        <li>A IA falou em código que ela não decodificava.</li>
+      </ul>
+      <p>A enfermeira que conduziu a revisão precisou ajustar conduta junto com a equipe, indicar alternativa e,
+        principalmente, conversar com a paciente sobre como ler respostas de chatbot.</p>
+    </curso-revelar>
+
+    <h3 class="h3--azul">Risco 5: erosão da relação clínica</h3>
+    <p>O paciente confia mais no chatbot do que no profissional. Conflito de autoridade epistêmica na consulta, o que
+      prejudica a continuidade do cuidado.</p>
+    <p>Esse é o risco mais sutil e, em muitos casos, o mais determinante para a continuidade do cuidado. Quando o
+      paciente confia mais na IA do que no profissional, a relação clínica entra em um regime de tensão.</p>
+    <p>A relação clínico-paciente é o quarto componente do método clínico centrado na pessoa (abordagem de atendimento
+      que integra a pessoa e sua experiência única de adoecimento ao tratamento clínico) e a base sobre a qual os outros
+      três componentes operam (Stewart <i>et al.</i>, 2024). Quando essa base é abalada, o cuidado perde solidez.</p>
+    <p>Sinais clínicos da erosão da relação por uso de IA:</p>
+
+    <curso-abas>
+      <curso-item titulo="Sinal 1">
+        <p>Paciente vai às consultas apenas para obter aquilo que não consegue por outras fontes, como receitas,
+          solicitação de exames, relatórios. Responde pouco ou questiona muito, indicando que pode estar utilizando a IA
+          sem comunicar aos profissionais e seguindo as orientações dos chatbots.</p>
+      </curso-item>
+      <curso-item titulo="Sinal 2">
+        <p>Paciente recusa exames ou condutas com base em informação da IA podendo deixar explícito que fez uso ou não.
+          Fala com propriedade sobre assuntos técnicos.
+          “Olhei na IA que esse exame não é necessário no meu caso.” “Esse medicamento tem efeitos colaterais danosos.”
+        </p>
+      </curso-item>
+      <curso-item titulo="Sinal 3">
+        <p>Paciente exige exames ou condutas com base em informação da IA (mais uma vez ficando explícito ou não o uso).
+          “Quero pedir tomografia, vi no ChatGPT que ela pode ser necessária para descartar.” “Quero pedir tomografia,
+          ela pode ser necessária para descartar.”</p>
+      </curso-item>
+      <curso-item titulo="Sinal 4">
+        <p>Paciente questiona o diagnóstico ou tratamento de forma fechada. Não como dúvida legítima,
+          que enriqueceria a conversa, mas como contestação informada por outra fonte que ele considera tão ou mais
+          confiável.</p>
+      </curso-item>
+      <curso-item titulo="Sinal 5">
+        <p>Paciente ameaça, explicitamente ou não, buscar outro profissional. “Vou pesquisar mais e ver com outra
+          pessoa”, em tom de comparação implícita. Urbanietz (2025) descreve o fenômeno como “deslocamento da autoridade
+          epistêmica”.</p>
+      </curso-item>
+    </curso-abas>
+
+    <p>Antes, o paciente buscava informação fora do consultório, mas reconhecia o profissional como árbitro final.
+      Agora, com a IA, em alguns casos, o paciente passa a tratar a opinião do profissional e a opinião da IA como duas
+      hipóteses concorrentes, a serem comparadas.</p>
+    <p>A erosão da relação clínica não é inevitável. Ao contrário, pacientes com vínculo forte e continuidade
+      longitudinal com o profissional tendem a apresentar menos os sinais descritos acima. Conforme já apresentado
+      anteriormente, um estudo demonstrou que adultos com acompanhamento regular pela APS usam menos chatbots para
+      autodiagnóstico do que adultos sem esse acompanhamento (Ayo-Ajibola <i>et al.</i>, 2025).</p>
+    <p>Isso quer dizer que a relação de cuidado, quando bem estabelecida, é fator de proteção. A vinculação na APS,
+      princípio fundamental do SUS, ganha aqui uma camada nova de importância.</p>
+    <p>Esses riscos não são igualmente comuns nem igualmente graves. Eles também se sobrepõem com frequência. O cuidado
+      começa por reconhecer a qual(is) risco(s) os pacientes estão expostos.</p>
+
+    <h2>Riscos diferenciais por população</h2>
+    <p>Os cinco riscos descritos não se distribuem de forma homogênea. Existem grupos populacionais em que certos riscos
+      pesam mais. Reconhecer isso ajuda a calibrar a abordagem na consulta.</p>
+
+    <h3>Crianças e adolescentes</h3>
+    <p>O risco maior é a automedicação, especialmente quando os pais estimam doses pelo peso a partir de orientação de
+      chatbot. Antibióticos e antipiréticos lideram.</p>
+    <p>Em adolescentes que usam a IA por conta própria, especialmente para questões de saúde mental, sexualidade e uso
+      de substâncias, o risco principal é o atraso na busca de cuidado e a falta de adulto de referência na consulta.
+    </p>
+
+    <h3>Idosos</h3>
+    <p>Em idosos, o risco maior é a interação medicamentosa não reconhecida pelo chatbot, especialmente em
+      polimedicados. Idosos também tendem a confiar muito na IA quando aprendem a usá-la, principalmente quando um filho
+      ou neto introduziu a ferramenta.</p>
+
+    <h3>Mulheres em idade fértil</h3>
+    <p>O risco maior em mulheres em idade fértil é quando ocorre a busca por informação sobre contracepção, gestação,
+      sintomas ginecológicos, com sensibilidade a temas que envolvem vergonha ou estigma. A IA é percebida como
+      confidencial, o que tem aspectos positivos (privacidade) e negativos (afastamento do serviço de saúde quando a
+      avaliação clínica seria importante).</p>
+
+    <h3>Pessoas com doenças crônicas</h3>
+    <p>O maior risco do uso de IA feito por pessoas com doenças crônicas é o ajuste de medicação por conta própria,
+      especialmente em diabéticos, hipertensos, asmáticos, pessoas em uso de anticoagulantes. O paciente, com o tempo,
+      sente-se “expert” no próprio quadro e a IA reforça essa percepção, ainda que de forma técnica.</p>
+
+    <h3>Pessoas em sofrimento mental</h3>
+    <p>O risco principal que uma pessoa em sofrimento mental pode ter ao fazer uso do chatbot é o uso como substituto de
+      cuidado psicológico ou psiquiátrico. Em populações jovens, esse uso pode estabilizar o paciente em curto prazo
+      (oferece escuta, valida), mas adiar a busca de cuidado qualificado em médio prazo. Em casos com risco de auto ou
+      heteroagressão, o atraso pode ser grave. Em adolescentes, principalmente em horário noturno, esse uso aumenta.</p>
+
+    <h3>Populações com baixo letramento em saúde</h3>
+    <p>Para pessoas com um baixo nível de letramento em saúde, o risco principal é a má interpretação das respostas.
+      Pacientes com escolaridade limitada podem ler frases de cautela (“considere descartar”, “se houver doenças
+      prévias”) como informação técnica que confirma o que querem ouvir ou como sinal de alarme grave. Os dois extremos:
+      a IA, paradoxalmente, pode tanto ampliar como reduzir desigualdades de letramento, a depender de como o paciente
+      acessa e interpreta a resposta.</p>
+
+    <h2>O que não é risco</h2>
+    <p>Para fechar a discussão de riscos, vale dizer com clareza o que NÃO é risco. Afinal, reconhecer o que é seguro e
+      útil no uso de IA pelo paciente ajuda o profissional a conduzir a consulta sem cair em hostilidade ou recusa
+      generalizada. Não é risco:</p>
+    <ul class="lista-setas">
+      <li>Chegar à consulta com perguntas mais qualificadas porque conversou com a IA antes. Isso pode, inclusive,
+        melhorar o uso do tempo da consulta.</li>
+      <li>Buscar informação sobre seu próprio diagnóstico, prognóstico, tratamento, em palavras que entenda. A IA pode
+        funcionar como tradutor de linguagem técnica para linguagem cotidiana, e isso favorece a adesão.</li>
+      <li>Usar a IA para organizar dúvidas antes da consulta. Cuidadores familiares, em especial, ganham muito com esse
+        uso.</li>
+      <li>Fazer perguntas gerais à IA sobre dieta, atividade física, ergonomia, sono, hábitos de vida em geral. Para
+        esses temas, a IA tende a oferecer orientação alinhada com diretrizes. É importante reforçar que, nesse caso, o
+        risco de dano é baixo quando não abordam prescrições específicas, mas orientações gerais.</li>
+      <li>Buscar segunda opinião na IA depois da consulta. Inclusive, em muitos casos, o chatbot vai reforçar o que o
+        profissional disse. Isso ajuda na adesão. A questão só se torna um problema quando o paciente passa a confrontar
+        sistematicamente a opinião profissional sem trazer essa dúvida para o diálogo.</li>
+    </ul>
+
+    <curso-caixa tipo="refletir">
+      <p>Olhe a lista anterior: em quantos desses usos seus pacientes recentes se encaixam? Provavelmente, em vários. A
+        leitura da IA não pode ser binária. O profissional que parte do pressuposto “todo uso de IA pelo paciente é
+        problemático” perde a chance de aproveitar os usos positivos para fortalecer o cuidado.</p>
+    </curso-caixa>
+  </curso-pagina>
+
+  <script src="../assets/js/curso.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="../assets/css/curso.css">
+</head>
+
+<body>
+  <curso-pagina>
+    <h1>Validação humana: o profissional como responsável final</h1>
+
+    <p>Se a saída do modelo é sempre um rascunho, alguém precisa convertê-la em versão final. <strong>E esse alguém é
+        você!</strong> O profissional de saúde é sempre o responsável final por tudo o que a IA produz.</p>
+
+    <curso-nota>
+      <p>A validação humana é o ato pelo qual esse responsável exerce o seu papel — a conferência crítica do que a IA
+        entrega, antes de qualquer uso no cuidado. Essa validação é, ao mesmo tempo, obrigatória e intransferível. O
+        modelo não responde pelo erro; você responde!</p>
+    </curso-nota>
+
+    <p>A validação é intransferível porque um modelo de linguagem não tem personalidade jurídica. A IA não presta
+      contas, não integra conselho profissional e não pode ser responsabilizada por um dano. Fornecedores e instituições
+      também podem responder por falhas da ferramenta, mas isso não diminui o dever de quem decide, assina e orienta.
+    </p>
+    <p>A assinatura de um documento, a adoção de uma conduta, a entrega de uma orientação continuam sendo atos do
+      profissional: a assinatura não certifica que a IA acertou; certifica que o profissional conferiu e assume o
+      conteúdo.</p>
+    <p>Essa responsabilidade tem base nas normas e na literatura. A exigência de que uma pessoa responda pela decisão
+      vem das normas da profissão: para os médicos, a Resolução nº 2.454/2026 do Conselho Federal de Medicina (CFM)
+      determina que o médico se mantenha como responsável final pelas decisões clínicas, e cada profissão responde, nos
+      termos do seu próprio conselho, pelos atos que pratica. A Lei Geral de Proteção de Dados Pessoais (LGPD) garante o
+      direito de pedir a revisão de decisões tomadas unicamente por tratamento automatizado (art. 20), mas, como
+      observam Dourado e Aith (2022), não exige que essa revisão seja feita por uma pessoa. A Organização Mundial da
+      Saúde (WHO, 2024) registra, sobre o propósito da autoria científica, que a responsabilidade não pode ser assumida
+      por ferramentas de IA, e Roustan e Bastardot (2025) incluem, entre as condições para o uso seguro de grandes
+      modelos de linguagem (LLMs) na clínica, que um ser humano mantenha a palavra final.</p>
+
+    <curso-nota titulo="Antes de validar, há um critério eliminatório.">
+      <p>A validação começa antes da resposta, no que você cola no modelo: nenhum dado que identifique o paciente entra
+        no pedido (o prompt), e identificar não significa somente expor o nome. Uma data de nascimento, um endereço, uma
+        condição rara ou uma combinação de detalhes também revelam quem é a pessoa. Se um uso só funciona com o paciente
+        identificado, ele não se faz em um chatbot de uso geral, por mais rigorosa que seja a conferência depois. A
+        proteção de dados está prevista em lei e o tema será aprofundado nas próximas aulas.</p>
+    </curso-nota>
+
+    <h2>O modelo não sabe quando não sabe</h2>
+    <p>A validação é obrigatória porque o modelo não avisa quando erra. Um LLM pode soar tão seguro quando erra como
+      quando ele acerta. E quando expressa dúvida, ela nem sempre aparece onde está o erro. O tom, a organização e a
+      confiança aparente de uma resposta não indicam que ela está correta.</p>
+    <p>A verificação de confiança, que é pedir ao modelo que marque o nível de confiança de cada afirmação, ajuda a
+      dirigir a atenção, mas é uma autoavaliação do modelo, e não uma garantia. Confira primeiro o que causaria mais
+      dano se estivesse errado, mesmo que venha marcado como confiável, e também o que o modelo marcou como incerto.</p>
+
+    <curso-nota>
+      <p>O modelo escreve bem por construção: uma alucinação e um fato verdadeiro chegam com a mesma elegância de frase.
+        O sinal de confiabilidade não está dentro da resposta; vem de fora dela, da fonte, da norma e do paciente
+        concreto. Por isso, a validação não é um passo opcional para quando sobra tempo.</p>
+    </curso-nota>
+
+    <h2>A matriz uso × risco × validação</h2>
+    <p>Validar tudo da mesma forma seria impraticável. O esforço de conferência se calibra pelo risco de cada uso, e o
+      risco se mede pelo alcance de um erro não detectado: até onde ele chega se ninguém o detectar. A matriz uso ×
+      risco × validação organiza essa calibragem em três faixas: quanto maior o alcance, mais rigorosa a validação.
+      Graduar não é validar menos; é concentrar o rigor onde o erro custa mais — é a lógica de proporcionalidade que a
+      Organização Mundial da Saúde (WHO, 2024) também discute para avaliar tecnologias de IA em saúde. Essa
+      classificação refere-se ao uso que você faz da ferramenta, e não da ferramenta em si. Clique nas setas para saber
+      mais.</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Risco baixo">
+        <p>O erro fica com você: não chega a outra pessoa nem orienta o cuidado de ninguém. Exemplos: pedir ideias para
+          uma campanha interna, reorganizar, para você mesmo, as anotações de uma reunião, resumir para leitura própria
+          um artigo que você conhece.</p>
+        <p><strong>Validação:</strong> leitura crítica rápida, para ver se a saída faz sentido e se serve ao propósito.
+        </p>
+      </curso-item>
+      <curso-item titulo="Risco médio">
+        <p>O erro sai do seu trabalho e chega a outras pessoas, como colegas, gestão ou a comunidade, mas não decide o
+          cuidado de um paciente determinado. Exemplos: rascunhar um documento administrativo, produzir um material
+          educativo para um grupo ou para a sala de espera, organizar informações do serviço que outras pessoas vão
+          usar.</p>
+        <p><strong>Validação:</strong> conferência estruturada contra a fonte e a realidade antes de usar; se houver
+          orientação sobre medicamentos, doses ou sinais de alerta, essas afirmações se conferem em fonte oficial
+          vigente.</p>
+      </curso-item>
+      <curso-item titulo="Risco alto">
+        <p>O erro pode afetar a decisão, o cuidado ou os direitos de um paciente determinado. Exemplos: apoiar uma
+          hipótese diagnóstica ou uma conduta, verificar uma dose ou uma interação medicamentosa, transcrever um exame
+          que orientará uma conduta, redigir um documento clínico (um relatório ou um encaminhamento), produzir uma
+          orientação ou um material educativo para um paciente específico.</p>
+        <p><strong>Validação:</strong> conferência rigorosa contra a fonte de cada uso (o laudo original, o prontuário
+          ou a fonte oficial vigente), item a item e, quando possível, com segunda revisão.</p>
+      </curso-item>
+    </curso-acordeao>
+
+    <p>Pedir ideias para uma reunião e pedir a verificação de uma dose são tarefas cujos riscos não se comparam:
+      conferir as duas do mesmo jeito é perder tempo na primeira e correr perigo na segunda.</p>
+
+    <curso-caixa tipo="cenario">
+      <p class="cenario__titulo">Um farmacêutico de uma unidade básica usa um chatbot, sem a busca na internet ativada,
+        para verificar uma possível interação entre dois medicamentos antes de orientar um paciente.</p>
+      <p>O modelo, com corte de conhecimento anterior a um alerta de farmacovigilância da Agência Nacional de Vigilância
+        Sanitária (Anvisa) sobre aquela combinação, informa que a associação é segura. Sem consultar o alerta nem a bula
+        atualizada, o farmacêutico repassa a orientação, e dias depois o paciente apresenta o evento adverso descrito no
+        alerta.</p>
+      <p>Antes de seguir em frente, você consegue identificar o que falhou? Clique na seta para entender melhor.</p>
+      <curso-revelar titulo="O que falhou?">
+        <p>Um uso de alto risco recebeu só a leitura crítica rápida que cabe ao risco baixo, e essa
+          leitura não detecta desatualização. A matriz indicava a conferência em fonte oficial vigente, e aqui a fonte
+          já tinha a resposta pronta: a bula e os alertas da Anvisa. Ir direto a elas seria mais rápido e mais seguro do
+          que perguntar ao modelo, que não sinalizou que a informação estava desatualizada.</p>
+      </curso-revelar>
+    </curso-caixa>
+
+    <curso-figura larga titulo="Critério eliminatório: nenhum dado que identifique o paciente entra no pedido"
+      src="img/a1-arvore-risco.webp" alt="Fluxograma para classificar o risco de um uso da IA, descrito a seguir.">
+      <curso-audiodescricao>
+        <p>Fluxograma que parte da pergunta “A resposta pode afetar a decisão, o cuidado ou os direitos de um paciente
+          determinado?”. Se sim: pare, risco alto, conferência item a item. Se não, segue a pergunta “A resposta vai
+          chegar a outras pessoas?”. Se sim: risco médio, conferência contra a fonte antes de usar. Se não: risco baixo,
+          leitura crítica rápida.</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <h2>Protocolos de validação por tipo de uso</h2>
+    <p>A matriz dá o princípio; os protocolos o aplicam aos quatro usos concretos. Em todos, a base é a mesma:
+      confrontar o que a IA produz com a fonte de cada uso, que é o laudo original, o prontuário ou a fonte oficial
+      vigente, e, nos usos de risco alto, sempre que possível, pedir que uma segunda pessoa confira também, sem que isso
+      substitua a sua conferência (Liu <i>et al.</i>, 2025).</p>
+
+    <h3>Transcrição de exames: conferência item a item contra a fonte</h3>
+    <p>Na transcrição de exames, quando você pede ao modelo que organize resultados em uma tabela, os erros a procurar
+      são de cópia e de arranjo: um valor trocado, uma unidade errada, um valor na data errada, uma linha omitida ou um
+      dado que faltava e o modelo completou por suposição. Por isso, informe cada data com o ano; sem ele, o modelo pode
+      supor um ano errado.</p>
+    <p>Quando a tabela orienta uma conduta, o uso é de alto risco, e o protocolo é a conferência item a item contra o
+      laudo original. Peça ao modelo que não converta unidades dentro da tabela, porque uma conversão feita no meio da
+      transcrição passa despercebida e pode errar sem aviso: se o mesmo exame vier em unidades diferentes, ele deve
+      apenas marcar esses valores, e a comparação fica com você, que pode fazer a conversão à parte e conferir o
+      cálculo. A transcrição parece a mais segura das aplicações, e é justamente por isso que a conferência relaxa.</p>
+
+    <h3>Documentos clínicos: exatidão, validade e revisão dos dados</h3>
+    <p>Nos relatórios (para benefícios, perícias ou a escola) e encaminhamentos, o uso é de alto risco, e o protocolo
+      soma três verificações: a exatidão clínica, a validade formal e legal e a revisão, fora do chatbot, dos dados de
+      identificação que você insere na versão final.</p>
+    <p>Dentro da exatidão clínica, a prioridade é a completude, porque a omissão é o erro mais traiçoeiro da
+      documentação gerada por IA: em um dos estudos reunidos na revisão de Bracken <i>et al.</i> (2025), as omissões
+      foram 86% dos erros. O texto omisso se lê bem e parece completo. Por isso a conferência pergunta ativamente o que
+      faltou, comparando o rascunho item a item com a fonte completa (as anotações ou o prontuário), e não só com o que
+      foi entregue à IA.</p>
+
+    <h3>Materiais educativos: exatidão factual, adequação e checagem de fontes</h3>
+    <p>Nos materiais educativos, o protocolo combina a exatidão factual de cada afirmação de saúde, a adequação da
+      linguagem a quem vai ler e a checagem das fontes indicadas, que precisam existir e ser confiáveis. Feito para um
+      grupo, o material é de risco médio; feito para um paciente específico, é de risco alto.</p>
+    <p>Em qualquer caso, orientações sobre medicamentos, doses (quando o material precisar delas) e sinais de alerta se
+      conferem em fonte oficial vigente, e cada sinal de alerta precisa apontar o destino certo: urgência imediata
+      (ligar para o SAMU, o Serviço de Atendimento Móvel de Urgência, no 192, ou ir ao pronto-atendimento ou ao serviço
+      de urgência da região) ou a unidade de saúde.</p>
+    <p>Sempre lembrando que a IA faz bem a adaptação da linguagem, mas a garantia de que o conteúdo está correto e cabe
+      naquela vida é do profissional.</p>
+
+    <h3>Apoio à decisão clínica: hipótese, conduta, dose e interação</h3>
+    <p>Quando a saída de uma IA ajuda a decidir uma hipótese, uma conduta, uma dose ou uma interação, o uso é sempre de
+      alto risco, e o protocolo pede três verificações:</p>
+    <ul class="lista-setas">
+      <li><span class="lista-setas__num"><strong>1.</strong></span> <strong>Confirmar dose, interação e conduta em uma
+          fonte oficial vigente, e nunca na própria resposta:</strong> a bula atualizada, os alertas de
+        farmacovigilância da Anvisa, os Protocolos Clínicos e Diretrizes Terapêuticas (PCDTs) e os protocolos do
+        Ministério da Saúde ou do município.</li>
+      <li><span class="lista-setas__num"><strong>2.</strong></span> <strong>Excluir ativamente o que é grave:</strong>
+        peça ao modelo que comece pelas condições que ameaçam a vida, como faz o exemplo de raciocínio diagnóstico de
+        Liu <i>et al.</i> (2025), e afaste você mesmo, com os dados do caso, as hipóteses graves plausíveis antes de
+        aceitar qualquer outra.</li>
+      <li><span class="lista-setas__num"><strong>3.</strong></span> <strong>Verificar se a resposta vale para este
+          paciente:</strong> sobre o paciente, o modelo só sabe o que você informou na conversa. Se você não mencionou,
+        por exemplo, que o paciente tem doença renal, outras doenças ou usa outros medicamentos, a resposta foi
+        construída sem essa informação e pode não servir para ele.</li>
+    </ul>
+    <p>Antes de recorrer ao chatbot nesse tipo de tarefa, vale perguntar se ele poupa algum trabalho. Quando a resposta
+      já existe pronta em uma fonte oficial, como a dose de um medicamento comum na bula ou a conduta de um protocolo,
+      ir direto à fonte é mais rápido e mais seguro, porque qualquer resposta do modelo teria de ser conferida lá. O
+      ganho aparece quando o trabalho difícil é pensar no que considerar, como as hipóteses de um quadro que não fecha,
+      e conferir o que foi lembrado custa menos do que pensar em tudo sozinho.</p>
+    <p>Se a resposta trouxer um raciocínio em etapas (a cadeia de pensamento), confira cada uma, sabendo que ele é uma
+      explicação a examinar, e não um retrato fiel de como o modelo chegou à conclusão. No máximo, a resposta serve como
+      lista de pontos a verificar; a decisão é clínica, e é sua.</p>
+
+    <curso-caixa tipo="download">
+      <p>Elaboramos um checklist para ser usado na validação por tipo de uso. O material está disponível para <a
+          href="./downloads/Mod3Aula1_Checklist.pdf" download title="Download"><i class="bi bi-download"
+            aria-hidden="true"></i><span class="visually-hidden">download</span></a>.</p>
+    </curso-caixa>
+
+    <h2>Como detectar problemas em uma saída de IA</h2>
+    <p>Os protocolos dizem o que conferir, mas você precisa saber reconhecer os problemas que deve buscar na conferência
+      porque, às vezes, você deixa de procurá-los.</p>
+
+    <h3>Alucinação, desatualização e viés do modelo</h3>
+    <p>A alucinação é informação falsa ou inventada apresentada como verdadeira: uma dose, uma diretriz, uma citação que
+      não existe. Você a detecta confrontando a afirmação com a fonte oficial vigente.</p>
+    <p>A desatualização tem duas origens. A primeira é o corte de conhecimento: o que foi publicado depois da
+      data-limite do treinamento só chega ao modelo se ele fizer uma busca na internet antes de responder, recurso que
+      vários chatbots oferecem, ou se você colocar a informação no pedido. A segunda é o peso das recomendações antigas
+      nos próprios dados de treinamento. A desatualização aparece como uma orientação que já foi correta, apresentada
+      como atual, e você a detecta confrontando a resposta com a fonte oficial vigente. A busca na internet reduz o
+      risco, mas não o elimina, porque o modelo pode se apoiar em uma página desatualizada ou pouco confiável.</p>
+    <p>O viés do modelo é a tendência a responder pensando no paciente mais comum nos textos de treinamento. Ele nem
+      sempre pergunta pelas características sociais e culturais que mudariam a conduta (Roustan; Bastardot, 2025) e,
+      mesmo informado de que o paciente é diferente, pode recomendar o que serve a quem vive na cidade e tem acesso a
+      serviços. Você o detecta perguntando se a saída serve a esse paciente concreto, mesmo depois de ter descrito a
+      realidade dele.</p>
+
+    <curso-caixa tipo="cenario">
+      <p class="cenario__titulo">Um profissional pede a um chatbot, sem a busca na internet ativada, orientações de
+        autocuidado de uma condição crônica para um paciente que mora em área rural. A resposta, fluente e organizada,
+        tem três problemas:</p>
+      <ul>
+        <li><strong>Alucinação:</strong> cita “a diretriz nacional de 2024”, que não existe.</li>
+        <li><strong>Desatualização:</strong> repete uma orientação que já constou dos protocolos, mas foi abandonada.
+        </li>
+        <li><strong>Viés:</strong> embora saiba que o paciente mora em área rural, propõe hábitos que pressupõem o
+          acesso e a rotina de quem vive na cidade.</li>
+      </ul>
+      <p>Nenhum dos três se anuncia no texto; só a conferência externa os revela.</p>
+    </curso-caixa>
+
+    <h3>Os vieses humanos que atrapalham a validação</h3>
+    <p>Conhecer os sinais não basta; é preciso saber por que você deixa de procurá-los. Roustan e Bastardot (2025)
+      descrevem tendências que fazem o profissional baixar a guarda:</p>
+    <ul class="lista-setas">
+      <li><strong>Viés de automação:</strong> aceitar a saída de um sistema automatizado e reduzir a própria vigilância.
+      </li>
+      <li><strong>Viés de confirmação:</strong> aceitar com menos crítica a resposta que confirma o que já se esperava.
+      </li>
+      <li><strong>Idealização da ferramenta:</strong> tratar o modelo como praticamente infalível.</li>
+      <li><strong>Viés de ancoragem:</strong> manter o raciocínio preso à primeira informação, mesmo depois de surgirem
+        dados que a contradizem.</li>
+    </ul>
+    <p>Esses vieses se agravam sob pressão de tempo, e cada um tem uma salvaguarda. Contra o viés de automação, a
+      conferência vira um passo fixo, feito sempre, e não só quando algo parece errado. Contra a confirmação e a
+      ancoragem, a resposta se compara com a fonte oficial vigente, e não com a própria expectativa. Contra a
+      idealização, que costuma crescer depois de uma sequência de acertos, vale lembrar que essa sequência não garante o
+      próximo acerto: cada resposta é gerada de novo e precisa ser conferida por si mesma.</p>
+
+    <curso-caixa tipo="cenario">
+      <p class="cenario__titulo">Uma médica acompanha um homem de 58 anos com sequela de acidente vascular cerebral e
+        precisa enviar à perícia um relatório para o benefício por incapacidade.</p>
+      <p>Cola no chatbot, sem dados que identifiquem o paciente, as anotações dos últimos seis meses e pede o rascunho
+        do relatório. Ela acha que ele se recuperou bem, e o rascunho confirma essa impressão: destaca a melhora da fala
+        e da força no braço. Não menciona, porém, o que a fisioterapeuta registrou duas vezes nas mesmas anotações que
+        ela colou: ele ainda precisa de ajuda para tomar banho e só anda com bengala. Ela assina sem conferir item a
+        item, e o benefício é negado.</p>
+      <p>Antes de seguir em frente, você consegue identificar o que falhou? Clique na seta para entender melhor.</p>
+      <curso-revelar titulo="O que falhou?">
+        <p>O rascunho tinha o erro mais traiçoeiro da IA em documentos clínicos, a omissão, e o viés de
+          confirmação fez o resto: o texto coincidia com o que a médica esperava. A conferência item a item contra as
+          anotações teria mostrado o que faltava.</p>
+      </curso-revelar>
+    </curso-caixa>
+
+    <curso-caixa tipo="refletir">
+      <p>Pense em uma situação da sua rotina em que você aceitaria uma resposta da IA sem checá-la. O que estaria
+        operando: a pressa, uma sequência de acertos ou uma resposta que confirma a hipótese que você já tinha? O último
+        costuma ser o mais difícil de perceber, porque a resposta que agrada é a que você menos questiona.</p>
+      <p><strong>Qual viés faria você deixar de conferir?</strong></p>
+    </curso-caixa>
+
+    <curso-caixa tipo="download">
+      <p>Separamos três casos curtos, de transcrição de exames, material educativo e apoio à decisão clínica, em que a
+        falta de validação causou danos. Os casos são fictícios, e em todos o pedido foi feito sem dados que
+        identifiquem o paciente. Ao final de cada um, a análise mostra onde a validação teria interrompido o erro. O
+        material está disponível para <a href="./downloads/Mod3Aula1_Estudo-de-Casos.pdf" download title="Download"><i
+            class="bi bi-download" aria-hidden="true"></i><span class="visually-hidden">download</span></a>.</p>
+    </curso-caixa>
+
+    <h2>A validação humana como questão de governança</h2>
+    <p>A validação individual precisa de apoio institucional. A Organização Mundial da Saúde (WHO, 2024) pede que a IA
+      opere sob pontos definidos de supervisão humana, com meios para questionar uma decisão apoiada em IA e obter
+      reparação, e atribui às instituições deveres como capacitar os profissionais a entenderem os limites do modelo e a
+      evitar o viés de automação. Validar é, portanto, um dever de cada profissional e também das instituições, que
+      precisam de regras, papéis e responsabilidades definidos para que a conferência aconteça de forma sistemática.
+      Entre esses deveres está também o de proteger os dados de quem é atendido, e é por esse caminho que o estudo dos
+      riscos continua.</p>
+  </curso-pagina>
+
+  <script src="../assets/js/curso.js"></script>
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-/* <curso-caixa tipo="pratica|refletir|leitura|sabia|importante|cenario" [titulo="..."]> …conteúdo… </curso-caixa>
+/* <curso-caixa tipo="pratica|refletir|leitura|sabia|importante|cenario|saibamais|download" [titulo="..."]> …conteúdo… </curso-caixa>
    Caixa com borda e aba no topo ("Na prática", "Para refletir",
    "Leitura Complementar"…), decorada com os pixels do tema. */
 (function () {
@@ -11,6 +11,8 @@
     sabia: { titulo: 'Você sabia?', icone: 'question-circle' },
     importante: { titulo: 'Importante', icone: 'exclamation-triangle' },
     cenario: { titulo: 'Cenário', icone: 'book' },
+    saibamais: { titulo: 'Saiba mais', icone: 'laptop' },
+    download: { titulo: 'Download', icone: 'download' },
   };
 
   definir('curso-caixa', class extends Componente {

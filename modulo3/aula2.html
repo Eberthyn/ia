@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="../assets/css/curso.css">
+</head>
+
+<body>
+  <curso-pagina>
+    <h1>Riscos, privacidade e marco regulatório brasileiro</h1>
+
+    <p>Suponha que uma médica de uma Unidade Básica de Saúde, pressionada pelo tempo e pela demanda de consultas, decide
+      usar um chatbot de IA generativa para ajudá-la a redigir um encaminhamento especializado.</p>
+
+    <curso-figura src="img/a2-medica.webp" alt="Profissional de saúde de jaleco digitando em um computador."
+      fonte="Magnific (2026)"></curso-figura>
+
+    <p>Para contextualizar o pedido ao modelo, ela digita nome completo, data de nascimento, número do prontuário,
+      diagnóstico principal e histórico resumido da paciente. O encaminhamento sai em segundos — bem escrito, com
+      linguagem clínica adequada, estrutura lógica e terminologia precisa. A médica assina, envia e segue para a próxima
+      consulta.</p>
+    <p class="quadro-tracejado">O que aconteceu naquele intervalo de trinta segundos que ela não viu?</p>
+    <p>Os dados de sua paciente foram transmitidos a servidores de uma empresa privada, provavelmente sediada fora do
+      Brasil, sem qualquer garantia contratual sobre:</p>
+    <ul class="lista-setas">
+      <li>Como serão armazenados.</li>
+      <li>Por quanto tempo.</li>
+      <li>Se poderão ser utilizados para treinar versões futuras do modelo.</li>
+    </ul>
+
+    <curso-nota>
+      <p>A paciente não foi informada e não consentiu com esse tratamento de seus dados. A médica, sem perceber, pode
+        ter violado a Lei Geral de Proteção de Dados. E o sistema de saúde, sem saber, acaba de abrir um vetor de
+        vulnerabilidade que pode afetar não apenas uma paciente, mas toda a cadeia de dados sensíveis que passa por
+        aquele profissional.</p>
+    </curso-nota>
+
+    <p>Esse cenário não é hipotético. Ele se repete diariamente em consultórios, hospitais, unidades de saúde da família
+      e centros de gestão em todo o Brasil. E ele nos obriga a uma pergunta essencial: <i>quais são os riscos concretos
+        do uso de IA em saúde, e o que o arcabouço regulatório brasileiro diz sobre eles?</i></p>
+
+    <h2>Os quatro grandes riscos do uso de IA em saúde</h2>
+    <p>A literatura científica e os documentos regulatórios nacionais e internacionais convergem na identificação de
+      quatro categorias centrais de risco associadas ao uso de inteligência artificial na saúde:</p>
+
+    <curso-figura larga src="img/a2-quatro-riscos.webp"
+      alt="Quatro categorias de risco numeradas: 1, privacidade e proteção de dados; 2, segurança da informação; 3, vieses algorítmicos e desigualdades; 4, alucinações com erros sistematizados."></curso-figura>
+
+    <p>Cada uma dessas categorias apresenta características próprias, mas elas se entrelaçam e se amplificam mutuamente
+      no contexto do Sistema Único de Saúde.</p>
+
+    <h3>Privacidade e proteção de dados de saúde</h3>
+    <p>Dados de saúde são, por definição legal e ética, dados pessoais sensíveis. Eles revelam informações que o
+      paciente frequentemente não divulga nem a pessoas próximas, como:</p>
+    <ul class="lista-setas">
+      <li>Condições físicas e mentais.</li>
+      <li>Comportamentos de risco.</li>
+      <li>Histórico familiar.</li>
+      <li>Diagnósticos.</li>
+      <li>Vulnerabilidades.</li>
+    </ul>
+    <p>Quando inseridos em sistemas de IA não homologados, esses dados percorrem uma trajetória opaca: saem do
+      dispositivo do profissional, cruzam redes de comunicação, chegam a servidores de terceiros — nacionais ou
+      estrangeiros — e podem ser retidos, analisados ou compartilhados de formas que nem o profissional nem o paciente
+      conhecem ou autorizaram.</p>
+    <p>No contexto brasileiro, esse risco é amplificado por fatores estruturais. Clique nas abas para saber mais.</p>
+
+    <curso-abas>
+      <curso-item titulo="Fragmentação dos sistemas de informação em saúde">
+        <p>A coexistência de múltiplas plataformas — o e-SUS Atenção Básica, o SIGA, sistemas hospitalares
+          proprietários, aplicativos de telemedicina — cria múltiplas superfícies de ataque e dificulta a governança de
+          dados.</p>
+      </curso-item>
+      <curso-item titulo="Conectividade desigual">
+        <p>Em regiões com infraestrutura digital precária, dados podem ser coletados e transmitidos sem
+          que as condições adequadas de consentimento e segurança estejam garantidas.</p>
+      </curso-item>
+      <curso-item titulo="Reidentificação">
+        <p>Dados aparentemente anonimizados podem ser cruzados com outras fontes públicas — redes
+          sociais, bases de endereços, registros eleitorais — e reconectados a indivíduos específicos, desfazendo
+          qualquer proteção que a anonimização pretendia oferecer. Esse risco é especialmente relevante quando sistemas
+          de IA são treinados com bases de dados de saúde de populações pequenas ou territorialmente concentradas, nas
+          quais a combinação de variáveis pode tornar o indivíduo identificável mesmo sem nome ou CPF.</p>
+      </curso-item>
+    </curso-abas>
+
+    <p>Para o profissional de saúde, a implicação prática é direta: inserir qualquer dado identificado de paciente em
+      uma ferramenta de IA não homologada e sem garantias contratuais adequadas é uma ação que pode configurar violação
+      da LGPD — independentemente da intenção.</p>
+
+    <h3>Segurança da informação</h3>
+    <p>A segurança da informação em saúde não se limita à proteção contra invasões externas maliciosas. Ela abrange o
+      controle sobre quem acessa os dados, em quais condições, com quais finalidades e sob quais garantias técnicas e
+      contratuais.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Quando um profissional de saúde utiliza um chatbot estrangeiro para processar dados clínicos, essa
+        transferência internacional ocorre fora do controle regulatório brasileiro, em jurisdições que podem ter padrões
+        de proteção muito diferentes ou inexistentes.</p>
+    </curso-caixa>
+
+    <p>Muitas ferramentas de IA amplamente disponíveis ao público geral não foram desenvolvidas para uso clínico e não
+      passaram por processos de certificação como dispositivos médicos. Elas podem apresentar falhas de cibersegurança,
+      armazenar conversas em logs acessíveis a terceiros — incluindo funcionários da empresa desenvolvedora —, ou ser
+      descontinuadas sem aviso, levando ao desaparecimento de dados que o profissional pensava estar apenas processando.
+    </p>
+    <p>A ausência de acordos de processamento de dados adequados entre o serviço de saúde e o fornecedor da ferramenta
+      de IA transforma o profissional em controlador de um tratamento de dados sobre o qual não tem, de fato, controle.
+    </p>
+
+    <curso-nota>
+      <p>A maioria dos grandes chatbots de IA generativa disponíveis ao público — ChatGPT, Gemini, entre outros — opera
+        em servidores situados fora do Brasil, principalmente nos Estados Unidos e na Europa. Qualquer dado inserido
+        nessas plataformas é tecnicamente transferido para jurisdições estrangeiras.</p>
+      <p>A LGPD (art. 33) permite transferência internacional de dados apenas para países que ofereçam grau adequado de
+        proteção ou mediante cláusulas contratuais específicas.</p>
+    </curso-nota>
+
+    <p>O profissional ou a instituição que utiliza essas ferramentas sem verificar essa adequação pode estar em
+      desconformidade legal — mesmo que a ferramenta seja tecnicamente segura do ponto de vista cibernético.</p>
+
+    <h3>Vieses algorítmicos e desigualdades em saúde</h3>
+    <p>Um algoritmo é, em última análise, tão justo quanto os dados com que foi treinado. Se os dados de treinamento
+      sub-representam determinadas populações, o algoritmo aprenderá a reconhecer padrões nessas populações com menor
+      precisão, e produzirá sistematicamente recomendações piores para elas.</p>
+    <p>Viés algorítmico ocorre quando um sistema de IA produz resultados sistematicamente diferentes — e piores — para
+      grupos populacionais específicos. Ele pode surgir de três fontes principais. Clique nas abas para saber mais.</p>
+
+    <curso-abas>
+      <curso-item titulo="Viés nos dados">
+        <p>Os dados de treinamento não representam adequadamente determinadas populações.</p>
+      </curso-item>
+      <curso-item titulo="Viés no modelo">
+        <p>O design do algoritmo incorpora premissas que desfavorecem certos grupos.</p>
+      </curso-item>
+      <curso-item titulo="Viés na implantação">
+        <p>O contexto de uso do sistema difere do contexto em que foi desenvolvido e validado.</p>
+      </curso-item>
+    </curso-abas>
+
+    <p>Nosso país possui uma das populações mais diversas do mundo em termos étnico-raciais, e essa questão adquire
+      dimensões especialmente preocupantes. O viés algorítmico em saúde não é especulação, é fenômeno documentado
+      empiricamente. Veja os exemplos:</p>
+
+    <curso-carrossel>
+      <curso-item>
+        <p>Estudos mostram que algoritmos de detecção de melanoma treinados predominantemente com imagens de fototipos
+          claros apresentam acurácia significativamente reduzida em pacientes com fototipos mais escuros — exatamente os
+          fototipos mais prevalentes na população brasileira.</p>
+      </curso-item>
+      <curso-item>
+        <p>Modelos de risco cardiovascular desenvolvidos em contextos norte-americanos ou europeus frequentemente não
+          contemplam variáveis relevantes para o Brasil, como a prevalência da doença de Chagas em populações rurais ou
+          de hipertensão arterial em comunidades quilombolas.</p>
+      </curso-item>
+      <curso-item>
+        <p>Tecnologias de reconhecimento facial utilizadas para identificação de pacientes em hospitais apresentam taxas
+          de erro desproporcionalmente altas para pessoas negras e pardas, comprometendo até mesmo a segurança do acesso
+          ao cuidado.</p>
+      </curso-item>
+    </curso-carrossel>
+
+    <p>No contexto do SUS, o impacto desses vieses é amplificado. As populações que mais dependem do sistema público de
+      saúde são, frequentemente, as mesmas que estão sub-representadas nos dados de treinamento dos algoritmos, ou seja,
+      populações afrodescendentes, indígenas, quilombolas, ribeirinhas e das regiões Norte e Nordeste.</p>
+    <p>O resultado pode ser o que a literatura chama de dupla exclusão: populações que já enfrentam barreiras
+      estruturais de acesso ao cuidado são adicionalmente prejudicadas por ferramentas que as discriminam
+      algoritmicamente.</p>
+    <p>Adotar sistemas de IA sem avaliação rigorosa de viés é, nesse sentido, contradizer os princípios de equidade e
+      universalidade que fundamentam o próprio SUS.</p>
+
+    <h3>Alucinações e erros sistematizados</h3>
+    <p>Grandes modelos de linguagem como o ChatGPT, o Claude ou o Gemini não raciocinam da mesma forma que um
+      profissional de saúde. Eles não acumulam conhecimento por experiência clínica, não avaliam pacientes, não
+      constroem intuições diagnósticas ao longo de anos de prática.</p>
+    <p>O que fazem é predizer, com base em padrões estatísticos extraídos de enormes volumes de texto, qual sequência de
+      palavras é mais provável de ser produzida em resposta a um determinado prompt.</p>
+    <p>Esse processo é surpreendentemente eficaz para muitas tarefas linguísticas, mas produz um fenômeno peculiar e
+      potencialmente perigoso: a alucinação.</p>
+    <p>Como já vimos, um modelo pode gerar respostas completamente plausíveis do ponto de vista formal — com linguagem
+      técnica correta, estrutura lógica aparente, referências bibliográficas que parecem reais —, mas factualmente
+      incorretas.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Uma consulta à IA pode gerar informações incorretas ou inventadas, conhecidas como alucinações. Quando esses
+        erros não são identificados e corrigidos, podem comprometer o atendimento em saúde e até causar danos. Entre os
+        possíveis problemas, uma IA pode:</p>
+      <ul>
+        <li>Inventar dosagens de medicamentos.</li>
+        <li>Citar estudos que não existem.</li>
+        <li>Descrever protocolos clínicos que nunca foram publicados.</li>
+        <li>Fornecer orientações terapêuticas inconsistentes com a evidência científica vigente.</li>
+      </ul>
+    </curso-caixa>
+
+    <p>O aspecto mais preocupante das alucinações não é sua ocorrência em si, mas sua escala e invisibilidade.
+      Diferentemente dos erros humanos — que tendem a ser peculiares, percebidos por pares ou identificados em revisões
+      de caso —, os erros algorítmicos são sistematizados e escaláveis: um modelo defeituoso pode fornecer a mesma
+      resposta errada a milhares de profissionais simultaneamente, em contextos clínicos distintos, sem que nenhum deles
+      perceba.</p>
+    <p>A aparência de confiança e precisão que caracteriza as respostas dos LLMs amplifica esse risco: profissionais
+      pressionados pelo tempo podem aceitar <i>outputs</i> aparentemente competentes sem a verificação crítica que
+      fariam diante de uma fonte de incerteza explícita.</p>
+
+    <h2>Privacidade, ética e LGPD</h2>
+    <p>As três aplicações têm um cuidado em comum, anunciado em cada seção e desenvolvido agora: a proteção dos dados de
+      quem é atendido. Não é um tópico à parte das aplicações; é a condição sob a qual qualquer uma delas é admissível.
+    </p>
+
+    <curso-nota>
+      <p>Os chatbots de uso geral não são ambientes seguros para dados de saúde, e o que se digita neles pode ser retido
+        e usado para treinar os próprios modelos. Por isso, dados que identificam o paciente não entram.</p>
+    </curso-nota>
+
+    <p>A prática que sustenta tudo o que veio antes é a desidentificação: remover do que se cola no modelo qualquer
+      informação que permita reconhecer a pessoa. Liu <i>et al.</i> (2025) tratam a desidentificação como etapa
+      obrigatória do uso clínico de LLM e citam técnicas como a k-anonimização e a pseudonimização — substituir dados
+      diretos por marcadores genéricos, de modo que o caso permaneça clinicamente íntegro sem apontar para um indivíduo.
+    </p>
+
+    <curso-caixa tipo="pratica">
+      <p>A regra é simples de aplicar. O que a IA precisa para fazer a tarefa são os dados clínicos — idade aproximada,
+        sexo quando relevante, quadro, exames, condutas. O que ela não precisa, e não deve receber, são os dados que
+        identificam: nome, CPF, número do cartão SUS, número de prontuário, endereço, telefone, datas exatas que
+        permitam reconhecer a pessoa. Trocar “João da Silva, 67 anos, prontuário 48213” por “homem, 67 anos” preserva
+        todo o valor clínico do caso e elimina o que expõe o paciente.</p>
+    </curso-caixa>
+
+    <curso-caixa tipo="cenario">
+      <p class="cenario__titulo">Versão contaminada (não fazer)</p>
+      <p><strong>Uma enfermeira usa o seguinte prompt:</strong><br>“Faça um resumo do caso da Maria Aparecida dos
+        Santos, 54 anos, moradora da Rua das Acácias 120, cartão SUS 700…, atendida hoje com…”</p>
+      <p>O prompt carrega nome, endereço e identificador, dados que não acrescentam nada à tarefa e expõem a paciente.
+      </p>
+      <p class="cenario__titulo">Versão anonimizada (fazer):</p>
+      <p><strong>A enfermeira deveria usar:</strong><br>“Faça um resumo do caso a seguir: mulher, 54 anos, atendida com
+        [quadro], em uso de [medicações], com os seguintes exames: [valores].”</p>
+      <p>Os dados sensíveis foram removidos; o conteúdo clínico permaneceu integral. A tarefa rende exatamente igual — e
+        a paciente está protegida.</p>
+      <p><strong>A regra prática:</strong> antes de apertar enviar, releia o prompt e pergunte se alguém conseguiria
+        identificar o paciente pelo que está escrito. Se sim, retire.</p>
+    </curso-caixa>
+
+    <p>A anonimização, além de ser a prática recomendável, tem fundamento legal. Dourado e Aith (2022) sustentam que a
+      regulação da inteligência artificial em saúde no Brasil começa pela Lei Geral de Proteção de Dados Pessoais
+      (LGPD).</p>
+    <p>A LGPD não trata especificamente de IA — as palavras “inteligência artificial” e “algoritmo” não aparecem em seu
+      texto —, mas, por ser dedicada à proteção de dados pessoais e por ter incorporado a lógica da regulação europeia,
+      ela é o ponto de partida.</p>
+    <p>Os autores destacam dois elementos centrais para o uso clínico: o <strong>princípio da transparência</strong>, do
+      qual decorre o direito de a pessoa obter informação clara sobre como decisões automatizadas que a afetam são
+      tomadas. E o <strong>direito à revisão de decisões automatizadas,</strong> previsto no art. 20 da lei — direito
+      que pressupõe um responsável humano identificável por trás da decisão.</p>
+    <p>A regulação, observam, não se esgota na LGPD: envolve também a atuação da ANPD (autoridade de proteção de dados),
+      da Anvisa e dos conselhos profissionais.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Para o profissional, a leitura prática é direta. <strong>A lei brasileira parte do princípio de que há sempre
+          um humano responsável pela decisão — e esse humano é você, não a ferramenta</strong>. A IA não tem
+        personalidade jurídica, não responde por erros, não presta contas. A responsabilidade pelo documento, pela
+        orientação e pelo dado do paciente permanece com o profissional.</p>
+    </curso-caixa>
+
+    <p>Para além da letra da lei, há um conjunto de princípios que orienta o uso responsável. Liu <i>et al.</i> (2025)
+      recomendam alinhar o uso clínico de LLM aos quatro princípios da bioética — autonomia, beneficência, não
+      maleficência e justiça — e acrescentam a atenção aos vieses. Como se verá mais adiante, modelos têm desempenho
+      desigual entre populações e cabe ao profissional vigiar para que o material gerado não reproduza essa desigualdade
+      contra os pacientes mais vulneráveis.</p>
+    <p>Trazidos ao cotidiano, esses princípios se traduzem em perguntas concretas: o uso respeita a decisão informada do
+      paciente (autonomia)? Beneficia-o de fato (beneficência)? Evita o dano, inclusive o dano da exposição de seus
+      dados (não maleficência)? Trata de forma equitativa quem é atendido (justiça)?</p>
+
+    <curso-caixa tipo="refletir">
+      <p><strong>O dado que você informa no prompt é de quem?</strong></p>
+      <p>As três aplicações são úteis e poupam tempo. Todas, porém, pedem que algo do paciente passe pelo modelo — um
+        resultado de exame, um quadro clínico, um perfil. Antes de colar, vale uma pausa: <i>esse dado é seu para
+          entregar?</i></p>
+      <p>A informação de saúde de uma pessoa é dela; você é o guardião, não o dono. A LGPD dá a esse cuidado forma de
+        direito (Dourado; Aith, 2022); o sigilo profissional já o exigia muito antes.</p>
+      <p><strong>Pergunte-se, a cada uso:</strong> o que estou prestes a inserir identifica alguém? Se a tarefa rende
+        igual sem o nome, sem o endereço, sem o número — e quase sempre rende —, então não há razão para inseri-los, e
+        há toda razão para não fazê-lo.</p>
+    </curso-caixa>
+
+    <curso-figura larga titulo="Anonimização e LGPD na prática" src="img/a2-anonimizacao.webp"
+      alt="Comparação entre informações que podem e que não podem ser inseridas no chatbot, descrita a seguir.">
+      <curso-audiodescricao>
+        <p>Infográfico em duas colunas. À esquerda, com um sinal de certo verde, as informações que podem ser inseridas
+          no chatbot: idade aproximada, sexo (quando relevante), quadro, exames e condutas. À direita, com um X
+          vermelho, as informações que não podem ser inseridas no chatbot: nome, CPF, cartão SUS, prontuário, endereço,
+          telefone e datas identificáveis.</p>
+      </curso-audiodescricao>
+    </curso-figura>
+
+    <h3>O arcabouço regulatório brasileiro</h3>
+    <p>O cenário regulatório brasileiro para IA em saúde está em construção acelerada. Nos últimos anos, instrumentos
+      normativos importantes foram publicados e aprovados, compondo um arcabouço que — embora ainda fragmentado e em
+      processo de regulamentação complementar — oferece bases legais, éticas e técnicas para orientar o uso responsável
+      dessas tecnologias. Os quatro pilares desse arcabouço são a Lei Geral de Proteção de Dados (LGPD), a Resolução CFM
+      n.º 2.454/2026, as normas da Anvisa para softwares como dispositivos médicos, e o Marco Legal da IA (PL
+      2338/2023).</p>
+
+    <h3>Lei Geral de Proteção de Dados — LGPD (Lei n.º 13.709/2018)</h3>
+    <p>A LGPD, sancionada em agosto de 2018 e em vigor desde setembro de 2020, constitui o principal instrumento legal
+      para a proteção de dados pessoais no Brasil, incluindo os dados de saúde utilizados em sistemas de IA.</p>
+    <p>Ela introduziu no ordenamento jurídico brasileiro um conjunto de direitos e obrigações que transformaram a
+      relação entre cidadãos, organizações e dados pessoais — e que têm implicações diretas para qualquer profissional
+      ou instituição que utilize tecnologias digitais no cuidado em saúde.</p>
+    <p>O artigo 5.º, inciso II, da LGPD classifica dados de saúde como dados pessoais sensíveis, merecedores de proteção
+      reforçada. Isso significa que o tratamento desses dados — incluindo sua inserção em sistemas de IA, seu
+      armazenamento em plataformas digitais ou sua transmissão a terceiros — exige bases legais específicas, mais
+      estritas do que as aplicáveis a dados pessoais comuns. Para o setor saúde, as bases legais aplicáveis incluem:</p>
+    <ul class="lista-setas">
+      <li>Consentimento específico e destacado do titular dos dados (art. 11, inciso I).</li>
+      <li>Tutela da saúde, exclusivamente por profissional de saúde habilitado ou por entidade sanitária (art. 11,
+        inciso II, alínea ‘f’).</li>
+      <li>Proteção da vida ou da incolumidade física do titular ou de terceiros (art. 11, inciso II, alínea ‘e’).</li>
+      <li>Realização de estudos por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais
+        sensíveis (art. 11, inciso II, alínea ‘c’).</li>
+    </ul>
+    <p>Para o profissional de saúde que utiliza IA em sua prática, a mensagem é inequívoca: antes de inserir qualquer
+      dado identificado de paciente em uma ferramenta de IA, é necessário garantir que há base legal para esse
+      tratamento, que o paciente foi informado e, quando exigido, consentiu de forma específica, e que a ferramenta
+      utilizada oferece as garantias técnicas e contratuais adequadas para dados sensíveis.</p>
+
+    <curso-figura src="img/a2-anpd.webp"
+      alt="Pessoa usando um notebook com o site da Autoridade Nacional de Proteção de Dados aberto na tela."
+      fonte="Magnific (2026)"></curso-figura>
+    <div class="bloco-recuado">
+      <p>Autoridade Nacional de Proteção de Dados</p>
+      <p>A Autoridade Nacional de Proteção de Dados (ANPD), criada pela LGPD, tem competência para fiscalizar o
+        tratamento de dados pessoais, emitir orientações ao setor de saúde e aplicar sanções em caso de violação.</p>
+    </div>
+
+    <p>Essas sanções incluem advertências com prazo para adoção de medidas corretivas; multas de até 2% do faturamento
+      da organização no último exercício, limitadas a R$ 50 milhões por infração; bloqueio ou eliminação dos dados
+      envolvidos; e, em casos graves, proibição parcial ou total do tratamento de dados.</p>
+    <p>A ANPD publicou em 2021 o <i>Guia Orientativo para Definições dos Agentes de Tratamento</i>, relevante para
+      estabelecer responsabilidades em cadeias que envolvem IA — por exemplo, quando um profissional de saúde
+      (controlador) contrata um sistema de IA de terceiro (operador) para processar dados de pacientes. Nessa cadeia, o
+      controlador permanece responsável pelo tratamento, mesmo que não seja o desenvolvedor da tecnologia.</p>
+
+    <h3>Resolução CFM n.º 2.454/2026</h3>
+    <p>Em fevereiro de 2026 o Conselho Federal de Medicina publicou a Resolução n.º 2.454/2026 — o primeiro marco
+      regulatório específico para o uso de inteligência artificial na medicina em todo o território nacional.</p>
+    <p>Sua publicação representa um ponto de inflexão no amadurecimento do debate regulatório sobre IA em saúde no
+      Brasil, ao estabelecer obrigações e limites concretos para a prática médica no contexto tecnológico contemporâneo.
+    </p>
+    <p>As principais disposições da Resolução organizam-se em torno de seis eixos:</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Responsabilidade médica inalienável">
+        <p>O médico permanece o responsável final pela decisão clínica, independentemente do suporte algorítmico. A IA
+          pode informar, sugerir e apoiar; não pode decidir.</p>
+      </curso-item>
+      <curso-item titulo="Transparência obrigatória com o paciente">
+        <p>Os pacientes devem ser informados quando sistemas de IA são utilizados em seu atendimento, garantindo o
+          exercício pleno de sua autonomia.</p>
+      </curso-item>
+      <curso-item titulo="Auditabilidade">
+        <p>Sistemas de IA utilizados na prática médica devem ser auditáveis e seus resultados rastreáveis, viabilizando
+          a responsabilização em caso de falha.</p>
+      </curso-item>
+      <curso-item titulo="Validação clínica prévia">
+        <p>Sistemas de IA devem demonstrar validação clínica adequada antes de serem implementados em contextos de
+          cuidado.</p>
+      </curso-item>
+      <curso-item titulo="Proibição de substituição">
+        <p>A IA não pode substituir o julgamento clínico do médico em decisões de alto risco, preservando a natureza
+          insubstituível da avaliação humana em situações críticas.</p>
+      </curso-item>
+      <curso-item titulo="Formação profissional obrigatória">
+        <p>Médicos que utilizam IA devem ter capacitação adequada sobre as limitações e os riscos dos sistemas que
+          empregam, tornando a literacia digital uma obrigação ética, não uma escolha pessoal.</p>
+      </curso-item>
+    </curso-acordeao>
+
+    <p>Para o cotidiano profissional, essa Resolução tem implicações imediatas. Assinar um documento clínico gerado por
+      IA sem verificação cuidadosa pode configurar negligência médica. Recomendar condutas com base em <i>outputs</i> de
+      sistemas não validados clinicamente expõe o médico a responsabilização civil e ética. E a ausência de capacitação
+      adequada para o uso crítico de IA passa a ser, ela própria, uma forma de desconformidade com as normas do
+      exercício profissional.</p>
+
+    <h3>As normas da Anvisa: softwares como dispositivos médicos (SaMD)</h3>
+    <p>A Agência Nacional de Vigilância Sanitária regula, no Brasil, os chamados Softwares como Dispositivos Médicos —
+      do inglês <i>Software as a Medical Device</i> (SaMD) —, categoria que abrange grande parte dos sistemas de IA
+      aplicados à saúde, incluindo algoritmos de apoio diagnóstico, sistemas de triagem, ferramentas de predição clínica
+      e plataformas de análise de imagem médica.</p>
+    <p>A Resolução da Diretoria Colegiada n.º 657/2022 estabelece os requisitos para o registro e a notificação de SaMD
+      no Brasil. Entre os elementos centrais desta norma estão:</p>
+    <ul class="lista-setas">
+      <li>A classificação de risco em quatro classes (I a IV), baseada no impacto potencial do software na saúde do
+        paciente.</li>
+      <li>Os requisitos de evidências clínicas para sistemas de alto risco, que devem demonstrar segurança e eficácia
+        antes da comercialização.</li>
+      <li>As obrigações de vigilância pós-mercado, garantindo o monitoramento contínuo do desempenho do sistema após sua
+        implantação.</li>
+      <li>Os requisitos de cibersegurança, assegurando a proteção dos dados processados pelo software.</li>
+    </ul>
+    <p>A RDC n.º 751/2022 complementa a regulamentação de SaMD ao estabelecer requisitos específicos para sistemas
+      adaptativos — aqueles que aprendem e se modificam após a implantação, como muitos sistemas de IA baseados em
+      aprendizado contínuo (<i>machine learning adaptativo</i>).</p>
+    <p>Essa norma responde a um desafio particular dos sistemas de IA em saúde: diferentemente de um software
+      tradicional, cujo comportamento é fixo após a validação, um sistema adaptativo pode modificar suas respostas ao
+      longo do tempo à medida que é exposto a novos dados. Isso significa que a validação inicial pode não ser
+      suficiente para garantir a segurança permanente do sistema — e que mecanismos de monitoramento contínuo são
+      necessários.</p>
+
+    <curso-caixa tipo="pratica">
+      <p>Para o gestor de saúde, o conjunto das normas da Anvisa tem uma implicação operacional clara: antes de
+        implementar qualquer sistema de IA em uma unidade do SUS ou em uma instituição de saúde, é necessário verificar
+        se ele possui registro ou notificação adequada na Anvisa.</p>
+    </curso-caixa>
+
+    <p>Utilizar um SaMD sem regularização expõe a instituição a sanções regulatórias e a responsabilidades legais em
+      caso de danos ao paciente.</p>
+
+    <h3>Tendências Regulatórias de Marco Legal da IA — PL 2338/2023</h3>
+    <p>Aprovado pelo Senado Federal em julho de 2024, o Projeto de Lei n.º 2338/2023 representa o principal instrumento
+      legislativo de caráter geral para a regulamentação da inteligência artificial no Brasil.</p>
+    <p>Construído a partir de amplos processos de consulta pública e debate parlamentar, o PL incorpora princípios de
+      transparência, responsabilização, supervisão humana e proteção de direitos fundamentais que dialogam com os
+      melhores padrões internacionais.</p>
+    <p>Seguindo modelo similar ao AI Act europeu, o PL 2338/2023 adota uma abordagem proporcional ao risco,
+      classificando sistemas de IA em quatro categorias:</p>
+
+    <curso-acordeao independente>
+      <curso-item titulo="Risco excessivo">
+        <p>Sistemas proibidos, como aqueles que utilizam manipulação subliminar, realizam pontuação social generalizada
+          ou exploram vulnerabilidades de grupos específicos.</p>
+      </curso-item>
+      <curso-item titulo="Alto risco">
+        <p>Sistemas sujeitos a requisitos rigorosos de transparência, auditoria, avaliação de impacto e supervisão
+          humana. Esta categoria inclui sistemas de IA em saúde para diagnóstico, prognóstico e tratamento.</p>
+      </curso-item>
+      <curso-item titulo="Risco limitado">
+        <p>Sistemas com obrigações principalmente de transparência, como chatbots que devem identificar-se como sistemas
+          automatizados.</p>
+      </curso-item>
+      <curso-item titulo="Risco mínimo">
+        <p>Sistemas sem obrigações adicionais além das leis gerais aplicáveis.</p>
+      </curso-item>
+    </curso-acordeao>
+
+    <p>Para sistemas de IA de alto risco utilizados em saúde, o Projeto de Lei estabelece:</p>
+    <ul class="lista-setas">
+      <li>Avaliação de conformidade antes da implantação.</li>
+      <li>Registro em base de dados nacional de sistemas de alto risco.</li>
+      <li>Avaliação de impacto sobre direitos fundamentais.</li>
+      <li>Supervisão humana obrigatória.</li>
+      <li>Robustez, precisão e cibersegurança comprovadas.</li>
+      <li>Multas de até R$ 50 milhões por violações.</li>
+    </ul>
+    <p>Embora o PL ainda aguarde regulamentação complementar para sua plena operacionalização, a aprovação pelo Senado
+      Federal sinaliza com clareza a direção da política pública brasileira: IA em saúde é tecnologia de alto risco, que
+      exige governança proporcional à magnitude de seus potenciais efeitos sobre a vida e a dignidade das pessoas.</p>
+
+    <h2>Contexto internacional: o AI Act da União Europeia</h2>
+    <p>Para compreender o estágio de desenvolvimento do arcabouço regulatório brasileiro, é útil situá-lo em perspectiva
+      comparada com o que está sendo feito no plano internacional. O Regulamento 2024/1689 do Parlamento Europeu e do
+      Conselho — conhecido como AI Act —, aprovado em março de 2024 e em vigor desde agosto daquele ano, constitui o
+      primeiro marco regulatório abrangente de inteligência artificial do mundo e serve como principal referência para o
+      desenvolvimento regulatório brasileiro.</p>
+    <p>A tabela a seguir sintetiza os principais pontos de comparação entre os dois marcos:</p>
+
+    <curso-tabela listrada fonte="Elaborada pelo autor (2026)">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Dimensão</th>
+            <th scope="col">Brasil — PL 2338/2023</th>
+            <th scope="col">União Europeia — AI Act 2024/1689</th>
+            <th scope="col">Implicação prática</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Abordagem geral</th>
+            <td>Baseada em risco.</td>
+            <td>Baseada em risco.</td>
+            <td>Ambos adotam modelo proporcional à gravidade do risco.</td>
+          </tr>
+          <tr>
+            <th scope="row">IA em diagnóstico/ tratamento</th>
+            <td>Alto risco.</td>
+            <td>Alto risco.</td>
+            <td>Exige supervisão humana obrigatória nos dois marcos.</td>
+          </tr>
+          <tr>
+            <th scope="row">Penalidades</th>
+            <td>Até R$ 50 milhões.</td>
+            <td>Até €35 mi ou 7% do fat. global.</td>
+            <td>Sanções relevantes nos dois contextos.</td>
+          </tr>
+          <tr>
+            <th scope="row">Órgão fiscalizador</th>
+            <td>ANPD + setoriais (Anvisa, CFM).</td>
+            <td>AI Office + autoridades nacionais.</td>
+            <td>Coordenação interinstitucional é chave.</td>
+          </tr>
+          <tr>
+            <th scope="row">Supervisão humana</th>
+            <td>Obrigatória (alto risco).</td>
+            <td>Obrigatória (alto risco).</td>
+            <td>Profissional de saúde não pode ser substituído.</td>
+          </tr>
+          <tr>
+            <th scope="row">Maturidade regulatória</th>
+            <td>Em regulamentação complementar.</td>
+            <td>Vigente desde agosto de 2024.</td>
+            <td>Brasil ainda consolida implementação.</td>
+          </tr>
+        </tbody>
+      </table>
+    </curso-tabela>
+
+    <p>A comparação revela que o Brasil está alinhado com as melhores práticas internacionais em termos de princípios e
+      abordagem — ambos os marcos adotam a lógica de risco proporcional, classificam IA em saúde como de alto risco e
+      exigem supervisão humana obrigatória. As lacunas identificadas — fragmentação regulatória entre órgãos (ANPD,
+      Anvisa, CFM), sub-representação de populações vulneráveis nos dados de treinamento, capacidade institucional de
+      fiscalização — são desafios que a experiência europeia também enfrentou e que demandam respostas coordenadas de
+      política pública, desenvolvimento técnico e formação profissional.</p>
+    <p>A lição mais importante da experiência europeia para o Brasil, contudo, é uma que transcende a comparação de
+      normas: regulação efetiva de IA em saúde exige não apenas leis e resoluções, mas capacidade institucional para
+      implementá-las e profissionais formados para aplicá-las. É esse profissional, capaz de usar IA com criticidade,
+      conhecer seus direitos e obrigações regulatórias, e exercer julgamento informado sobre tecnologias complexas, que
+      este curso busca formar.</p>
+
+    <curso-caixa tipo="refletir">
+      <p>Retomemos a médica da nossa abertura. <i>O que ela poderia ter feito diferente?</i><br>Ela poderia ter tomado
+        como atitude:</p>
+      <ul>
+        <li>Verificar se a ferramenta utilizada possui contrato de processamento de dados adequado firmado com o serviço
+          de saúde onde atua.</li>
+        <li>Substituir os dados identificados da paciente por um caso fictício equivalente — preservando todos os
+          elementos clínicos relevantes, mas eliminando as informações que tornam o dado pessoal identificável.</li>
+        <li>Informar a paciente, de forma simples e direta, que uma ferramenta tecnológica seria utilizada como apoio na
+          elaboração de um documento.</li>
+        <li>Verificar cuidadosamente cada informação do documento gerado antes de assinar, exercendo a validação crítica
+          que a resolução CFM nº 2.454/2026 torna obrigatória.</li>
+      </ul>
+      <p>Nenhuma dessas alternativas é tecnicamente impossível. Todas elas dependem de algo que a tecnologia não oferece
+        sozinha: consciência dos riscos, conhecimento do marco regulatório e habilidade para tomar decisões informadas
+        no cruzamento entre cuidado clínico e inovação tecnológica. É exatamente esse repertório que esta unidade busca
+        construir.</p>
+    </curso-caixa>
+  </curso-pagina>
+
+  <script src="../assets/js/curso.js"></script>
+</body>
+
+</html>
