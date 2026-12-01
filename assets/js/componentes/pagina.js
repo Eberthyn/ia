@@ -14,8 +14,8 @@
       const modulo = atual && atual.modulo ? atual.modulo.numero : '';
       const aula = atual && atual.tipo === 'aula' ? atual.numero : '';
       // Páginas extras (Referências, Créditos, Glossário) usam o próprio nome na tarja
-      const tarja = atual && atual.tipo === 'extra' ? atual.rotulo : '';
-      const tema = this.attr('tema', atual && ['intro', 'resumo'].includes(atual.tipo) ? 'capa' : 'aula');
+      const tarja = atual && ['extra', 'encerramento'].includes(atual.tipo) ? atual.rotulo : '';
+      const tema = this.attr('tema', atual && ['intro', 'resumo', 'encerramento'].includes(atual.tipo) ? 'capa' : 'aula');
 
       this.dataset.tema = tema;
       this.innerHTML = `

@@ -58,12 +58,12 @@
   padding-left: 1.25rem;
 }
 
-.lista-setas>li {
+.lista-setas > li {
   position: relative;
   padding-left: 2rem;
 }
 
-.lista-setas>li::before {
+.lista-setas > li::before {
   content: "\F138";
   /* bi-arrow-right */
   position: absolute;
@@ -144,7 +144,7 @@
 }
 
 /* A linha "Fonte" sobe para ficar na mesma altura da lupa */
-.figura__ampliar+.figura__fonte {
+.figura__ampliar + .figura__fonte {
   margin-top: -1.5rem !important;
 }
 
@@ -301,7 +301,7 @@
   margin: 2rem auto 2.5rem;
 }
 
-.acordeao__item+.acordeao__item {
+.acordeao__item + .acordeao__item {
   margin-top: 0.5rem;
 }
 
@@ -566,7 +566,7 @@
   padding: 1.5rem 1.75rem 1.75rem 2.1rem;
 }
 
-.caixa__corpo .lista-setas>li {
+.caixa__corpo .lista-setas > li {
   padding-left: 1.75rem;
 }
 
@@ -660,7 +660,7 @@
 }
 
 /* Subcabeçalho (segunda linha do cabeçalho) */
-.tabela thead tr+tr th,
+.tabela thead tr + tr th,
 .tabela th.tabela__sub {
   background: var(--cor-verde-escuro);
 }
@@ -672,7 +672,7 @@
   vertical-align: top;
 }
 
-.tabela td+td {
+.tabela td + td {
   border-left: 1px solid #5c5c5c;
 }
 
@@ -716,7 +716,7 @@
   flex-direction: column;
 }
 
-.colunas__coluna+.colunas__coluna .colunas__corpo {
+.colunas__coluna + .colunas__coluna .colunas__corpo {
   border-left: 1px solid var(--cor-borda);
 }
 
@@ -777,7 +777,7 @@
   padding-left: 1.25rem;
 }
 
-.termo__definicao .popover-body> :last-child {
+.termo__definicao .popover-body > :last-child {
   margin-bottom: 0;
 }
 
@@ -836,7 +836,7 @@
 }
 
 /* Seta entre as etapas */
-.etapas__item+.etapas__item::before {
+.etapas__item + .etapas__item::before {
   content: "\F138";
   /* bi-arrow-right */
   position: absolute;
@@ -864,7 +864,7 @@
     min-height: 0;
   }
 
-  .etapas__item+.etapas__item::before {
+  .etapas__item + .etapas__item::before {
     top: -1.75rem;
     left: 50%;
     transform: translateX(-50%) rotate(90deg);
@@ -1026,7 +1026,7 @@ curso-audiodescricao {
   color: var(--cor-branco);
 }
 
-.saiba-mais--fixo>.bi {
+.saiba-mais--fixo > .bi {
   grid-row: span 2;
   font-size: 1.5rem;
   line-height: 1;
@@ -1037,7 +1037,7 @@ curso-audiodescricao {
   font-weight: 700;
 }
 
-.saiba-mais__texto> :last-child {
+.saiba-mais__texto > :last-child {
   margin-bottom: 0;
 }
 
@@ -1062,7 +1062,7 @@ curso-audiodescricao {
   height: auto;
 }
 
-.midia> :last-child> :last-child {
+.midia > :last-child > :last-child {
   margin-bottom: 0;
 }
 
@@ -1205,7 +1205,7 @@ curso-audiodescricao {
   list-style: none;
 }
 
-.grade-icones>li {
+.grade-icones > li {
   padding: 1.75rem 1.25rem 1.5rem;
   border: 1px solid var(--cor-borda);
   border-radius: 0.375rem;
@@ -1223,12 +1223,12 @@ curso-audiodescricao {
   margin: 0 auto 1.25rem;
 }
 
-.grade-icones>li> :last-child {
+.grade-icones > li > :last-child {
   margin-bottom: 0;
 }
 
 /* Variante sem caixa, alinhada à esquerda (ex.: resultados do teste rápido) */
-.grade-icones--simples>li {
+.grade-icones--simples > li {
   padding: 0;
   border: 0;
   box-shadow: none;
@@ -1265,7 +1265,7 @@ curso-audiodescricao {
   color: var(--cor-verde-escuro);
 }
 
-.fluxo-passos>li+li::before {
+.fluxo-passos > li + li::before {
   content: "\F128";
   /* bi-arrow-down */
   display: block;
@@ -1297,7 +1297,7 @@ curso-audiodescricao {
   color: var(--cor-rosa);
 }
 
-.passo__titulo+p {
+.passo__titulo + p {
   margin: 0.25rem 0 0 !important;
 }
 
@@ -1312,7 +1312,7 @@ curso-audiodescricao {
    ===================================================================== */
 
 /* Na capa (fundo azul) as setas das listas ficam laranja-claro */
-[data-tema="capa"] .lista-setas>li::before {
+[data-tema="capa"] .lista-setas > li::before {
   color: var(--cor-laranja);
 }
 
@@ -1534,9 +1534,15 @@ curso-audiodescricao {
   color: var(--cor-branco);
 }
 
-.matriz__celula:nth-of-type(2) { background: var(--cor-azul-escuro); }
-.matriz__celula:nth-of-type(3) { background: var(--cor-verde); }
-.matriz__celula:nth-of-type(4) { background: var(--cor-verde-agua); }
+.matriz__celula:nth-of-type(2) {
+  background: var(--cor-azul-escuro);
+}
+.matriz__celula:nth-of-type(3) {
+  background: var(--cor-verde);
+}
+.matriz__celula:nth-of-type(4) {
+  background: var(--cor-verde-agua);
+}
 
 .matriz__celula .bi {
   font-size: 1.4rem;
@@ -1876,8 +1882,12 @@ curso-circulos {
   color: var(--cor-branco);
 }
 
-.tokenizacao__tokens li::before { content: "[ "; }
-.tokenizacao__tokens li::after { content: " ]"; }
+.tokenizacao__tokens li::before {
+  content: "[ ";
+}
+.tokenizacao__tokens li::after {
+  content: " ]";
+}
 
 /* ---- Citação com aspas grandes -------------------------------------- */
 .citacao {
@@ -2115,7 +2125,7 @@ curso-tabela.tabela-ranking .tabela td:not(:nth-child(2)) {
   padding: 1rem 0.25rem 0;
 }
 
-.revelar__corpo>:last-child {
+.revelar__corpo > :last-child {
   margin-bottom: 0;
 }
 
@@ -2130,7 +2140,7 @@ curso-tabela.tabela-ranking .tabela td:not(:nth-child(2)) {
 }
 
 /* ---- Lista com itens espaçados (modelo de prompt em markdown) --------- */
-.lista-setas--espacada>li+li {
+.lista-setas--espacada > li + li {
   margin-top: 1.25rem;
 }
 
@@ -2151,11 +2161,11 @@ curso-tabela.tabela-ranking .tabela td:not(:nth-child(2)) {
   padding-left: 1.5rem;
 }
 
-.caixa__corpo li+li {
+.caixa__corpo li + li {
   margin-top: 0.4rem;
 }
 
-.caixa__corpo li>ul:not(.lista-setas) {
+.caixa__corpo li > ul:not(.lista-setas) {
   margin: 0.4rem 0 0;
 }
 
@@ -2223,7 +2233,8 @@ curso-tabela.tabela-cenario .tabela :is(th, td) {
   display: flex;
   align-items: stretch;
   gap: 1.25rem;
-  margin: 2.5rem 0 2.5rem 2.5rem;
+  width: min(100%, 36rem);
+  margin: 2rem 0 2.5rem auto;
   padding: 1.5rem 1.75rem 1.5rem 1rem;
   background: var(--cor-azul);
   font-weight: 800;
@@ -2243,7 +2254,7 @@ curso-tabela.tabela-cenario .tabela :is(th, td) {
   line-height: 1;
 }
 
-.fala>p:last-child {
+.fala > p:last-child {
   margin-bottom: 0;
 }
 
@@ -2328,7 +2339,7 @@ curso-tabela.tabela-cenario .tabela :is(th, td) {
   margin: -1rem auto 2.5rem;
 }
 
-.conteudo .bloco-recuado>:first-child {
+.conteudo .bloco-recuado > :first-child {
   font-weight: 800;
 }
 
@@ -2336,4 +2347,44 @@ curso-tabela.tabela-cenario .tabela :is(th, td) {
 .conteudo .cenario__rotulo {
   margin-bottom: 0.25rem;
   font-weight: 800;
+}
+
+/* =====================================================================
+   RESUMO DO MÓDULO 2 E ENCERRAMENTO
+   ===================================================================== */
+
+/* Quadro com borda clara sobre o fundo azul (tema capa) */
+.conteudo .quadro-capa {
+  margin: 3rem 0 1rem;
+  padding: 2rem 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.quadro-capa > :last-child {
+  margin-bottom: 0;
+}
+
+/* Encerramento: duas caixas tracejadas com os links finais */
+.encerramento-acoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  width: min(100%, 34rem);
+  margin: 2.5rem auto 1rem;
+}
+
+.encerramento-acoes__item {
+  padding: 1.25rem 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.85);
+  border-radius: 5%;
+  text-align: center;
+}
+
+.conteudo .encerramento-acoes__item p {
+  margin-bottom: 0.75rem;
+}
+
+.conteudo .encerramento-acoes__item a {
+  font-weight: 800;
+  color: inherit;
 }
