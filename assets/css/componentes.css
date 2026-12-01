@@ -1757,6 +1757,23 @@ curso-circulos {
   margin-top: 1rem;
 }
 
+/* Cartões: mãozinha sempre na base, na frente e no verso */
+.cartao__frente,
+.cartao__verso,
+.cartoes--claro .cartao__verso {
+  justify-content: flex-start;
+  padding-bottom: 1.25rem;
+}
+
+.cartao__frente .cartao__titulo,
+.cartao__verso .cartao__texto {
+  margin-block: auto;
+}
+
+.cartao__face > .bi {
+  margin-top: 1rem;
+}
+
 /* ---- Comparativo com foto (ex.: paradoxo de Moravec) ----------------
    <div class="comparativo"> <figure class="comparativo__item">
      <p class="figura__fonte">Fonte: …</p> <img …>
